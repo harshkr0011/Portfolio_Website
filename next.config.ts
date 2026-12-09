@@ -30,6 +30,20 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  async redirects() {
+    return [
+      {
+        source: '/HK_Resume.pdf',
+        destination: '/HK_Resume_Special.pdf',
+        permanent: false,
+      },
+      {
+        source: '/HK_Resume1.pdf',
+        destination: '/HK_Resume_Special.pdf',
+        permanent: false,
+      },
+    ];
+  },
   async headers() {
     return [
       {
