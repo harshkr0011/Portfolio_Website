@@ -243,35 +243,37 @@ const ProjectsSection = () => {
                     ))}
                   </div>
 
-                  <div className="pt-4 mt-auto border-t border-white/[0.09] flex flex-wrap items-center gap-2.5">
+                  <div className="pt-4 mt-auto border-t border-white/[0.09] flex flex-wrap items-center gap-2">
                     <button
                       type="button"
                       onClick={() => setSelectedProject(project)}
-                      className="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-violet-600/90 to-indigo-600/90 hover:from-violet-500 hover:to-indigo-500 text-white text-xs font-semibold border border-violet-300/30 shadow-[0_8px_20px_rgba(124,58,237,0.28)] transition-all"
+                      className="flex-1 min-w-[150px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-violet-600/90 to-indigo-600/90 hover:from-violet-500 hover:to-indigo-500 text-white text-xs font-semibold border border-violet-300/30 shadow-[0_8px_20px_rgba(124,58,237,0.28)] transition-all whitespace-nowrap"
                     >
-                      Architecture & Details
+                      Architecture &amp; Details
                     </button>
-                    {project.liveUrl && (
+                    <div className="flex items-center gap-2 shrink-0">
+                      {project.liveUrl && (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 px-3 py-2.5 rounded-xl glass-pill hover:border-sky-400/50 text-xs font-medium text-foreground transition-colors"
+                          aria-label={`Live demo for ${project.title}`}
+                        >
+                          <ExternalLink className="w-3.5 h-3.5" />
+                          Live
+                        </a>
+                      )}
                       <a
-                        href={project.liveUrl}
+                        href={project.repoUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 px-3 py-2.5 rounded-xl glass-pill hover:border-sky-400/50 text-xs font-medium text-foreground transition-colors"
-                        aria-label={`Live demo for ${project.title}`}
+                        className="inline-flex items-center gap-1 px-3 py-2.5 rounded-xl glass-pill hover:border-white/30 text-xs font-medium text-foreground transition-colors"
+                        aria-label={`GitHub repository for ${project.title}`}
                       >
-                        <ExternalLink className="w-3.5 h-3.5" />
-                        Live
+                        <Github className="w-3.5 h-3.5" />
                       </a>
-                    )}
-                    <a
-                      href={project.repoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 px-3 py-2.5 rounded-xl glass-pill hover:border-white/30 text-xs font-medium text-foreground transition-colors"
-                      aria-label={`GitHub repository for ${project.title}`}
-                    >
-                      <Github className="w-3.5 h-3.5" />
-                    </a>
+                    </div>
                   </div>
                 </div>
               </div>

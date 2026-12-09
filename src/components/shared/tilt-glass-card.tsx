@@ -21,17 +21,16 @@ const tierClasses: Record<NonNullable<TiltGlassCardProps['tier']>, string> = {
 };
 
 /**
- * Reusable 3D Glassmorphism card with:
- * - Cursor-tracking 3D perspective tilt (rotateX / rotateY)
- * - Dynamic elevation and shadow shift on hover
- * - Localized radial glass specular reflection via CSS variables (--px, --py)
- * - Automatic fallback to flat glass on touch devices and reduced motion
+ * Lightweight 3D Glassmorphism card:
+ * - rAF-throttled cursor tilt on fine pointer devices (zero synchronous layout thrash)
+ * - Clean GPU transform reset on mouse leave
+ * - Zero permanent will-change memory overhead
  */
 export default function TiltGlassCard({
   children,
   className,
   tier = '2',
-  tiltStrength = 7,
+  tiltStrength = 5.5,
   hoverLift = true,
   glare = true,
   cursorType = 'card',
@@ -39,8 +38,9 @@ export default function TiltGlassCard({
   ...props
 }: TiltGlassCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
+  const rafRef = useRef<number>(0);
+  const rectRef = useRef<DOMRect | null>(null);
   const [canTilt, setCanTilt] = useState(false);
-  const [isHovered, setIsHovered] = useState(false);
 
   useEffect(() => {
     const fine = window.matchMedia('(pointer: fine)').matches;
@@ -48,32 +48,46 @@ export default function TiltGlassCard({
     setCanTilt(fine && !reduced);
   }, []);
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+  const handleMouseEnter = () => {
     if (!canTilt || !cardRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    const px = (x / rect.width) * 100;
-    const py = (y / rect.height) * 100;
-
-    const rotateY = ((x / rect.width) - 0.5) * (tiltStrength * 2);
-    const rotateX = (0.5 - (y / rect.height)) * (tiltStrength * 2);
-
-    cardRef.current.style.setProperty('--px', `${px}%`);
-    cardRef.current.style.setProperty('--py', `${py}%`);
-    cardRef.current.style.transform = `perspective(1100px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateZ(${hoverLift ? '14px' : '0px'})`;
+    rectRef.current = cardRef.current.getBoundingClientRect();
   };
 
-  const handleMouseEnter = () => {
-    if (!canTilt) return;
-    setIsHovered(true);
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!canTilt || !cardRef.current) return;
+    const clientX = e.clientX;
+    const clientY = e.clientY;
+    if (rafRef.current) return;
+
+    rafRef.current = requestAnimationFrame(() => {
+      rafRef.current = 0;
+      const el = cardRef.current;
+      if (!el) return;
+      const rect = rectRef.current || el.getBoundingClientRect();
+      const x = clientX - rect.left;
+      const y = clientY - rect.top;
+      const px = (x / rect.width) * 100;
+      const py = (y / rect.height) * 100;
+
+      const rotateY = ((x / rect.width) - 0.5) * (tiltStrength * 2);
+      const rotateX = (0.5 - (y / rect.height)) * (tiltStrength * 2);
+
+      el.style.setProperty('--px', `${px.toFixed(1)}%`);
+      el.style.setProperty('--py', `${py.toFixed(1)}%`);
+      el.style.setProperty('--glare-opacity', '1');
+      el.style.transform = `perspective(1100px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateZ(${hoverLift ? '10px' : '0px'})`;
+    });
   };
 
   const handleMouseLeave = () => {
-    setIsHovered(false);
+    if (rafRef.current) {
+      cancelAnimationFrame(rafRef.current);
+      rafRef.current = 0;
+    }
+    rectRef.current = null;
     if (!cardRef.current) return;
-    cardRef.current.style.transform =
-      'perspective(1100px) rotateX(0deg) rotateY(0deg) translateZ(0px)';
+    cardRef.current.style.setProperty('--glare-opacity', '0');
+    cardRef.current.style.transform = '';
   };
 
   return (
@@ -85,7 +99,7 @@ export default function TiltGlassCard({
       data-cursor={cursorType}
       data-cursor-label={cursorLabel}
       className={cn(
-        'relative rounded-2xl preserve-3d transition-[transform,border-color,box-shadow] duration-300 ease-out will-change-transform',
+        'relative rounded-2xl transition-[transform,border-color,box-shadow] duration-200 ease-out',
         tierClasses[tier],
         hoverLift && 'hover:border-white/25',
         className
@@ -102,11 +116,11 @@ export default function TiltGlassCard({
       {glare && (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 rounded-[inherit] transition-opacity duration-300"
+          className="pointer-events-none absolute inset-0 rounded-[inherit] transition-opacity duration-200"
           style={{
-            opacity: isHovered ? 1 : 0,
+            opacity: 'var(--glare-opacity, 0)' as unknown as number,
             background:
-              'radial-gradient(360px circle at var(--px, 50%) var(--py, 50%), rgba(255,255,255,0.11), rgba(167,139,250,0.06) 35%, transparent 70%)',
+              'radial-gradient(320px circle at var(--px, 50%) var(--py, 50%), rgba(255,255,255,0.09), rgba(167,139,250,0.05) 38%, transparent 70%)',
           }}
         />
       )}

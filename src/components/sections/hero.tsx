@@ -22,9 +22,9 @@ import AnimatedCounter from '@/components/shared/animated-counter';
 import TiltGlassCard from '@/components/shared/tilt-glass-card';
 
 const floatingTechChips = [
-  { label: 'Next.js 15 & React', icon: Layers, color: 'text-sky-300', pos: '-top-5 -left-6', anim: 'animate-float-slow' },
-  { label: 'Applied GenAI', icon: Cpu, color: 'text-violet-300', pos: 'top-24 -right-8', anim: 'animate-float-delayed' },
-  { label: 'MongoDB · 18 Badges', icon: Database, color: 'text-emerald-300', pos: 'bottom-20 -left-9', anim: 'animate-float-delayed' },
+  { label: 'Next.js 15 & React', icon: Layers, color: 'text-sky-300', pos: '-top-4 -left-4', anim: 'animate-float-slow' },
+  { label: 'Applied GenAI', icon: Cpu, color: 'text-violet-300', pos: 'top-24 -right-5', anim: 'animate-float-delayed' },
+  { label: 'MongoDB · 18 Badges', icon: Database, color: 'text-emerald-300', pos: 'bottom-20 -left-6', anim: 'animate-float-delayed' },
 ];
 
 const HeroSection = () => {
@@ -267,7 +267,7 @@ const HeroSection = () => {
                 return (
                   <div
                     key={chip.label}
-                    className={`hidden sm:flex items-center gap-2 px-3 py-2 rounded-xl glass-floating text-[11px] font-code text-slate-100 absolute z-20 pointer-events-none ${chip.pos} ${chip.anim}`}
+                    className={`hidden md:flex items-center gap-2 px-3 py-2 rounded-xl glass-floating text-[11px] font-code text-slate-100 absolute z-20 pointer-events-none ${chip.pos} ${chip.anim}`}
                   >
                     <Icon className={`w-3.5 h-3.5 ${chip.color}`} />
                     <span>{chip.label}</span>

@@ -20,7 +20,7 @@ const Footer = () => {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative border-t border-white/[0.1] bg-[#07080D]/80 backdrop-blur-2xl">
+    <footer className="relative border-t border-white/[0.1] bg-[#07080D]/95">
       <div className="container mx-auto px-4 md:px-6 py-12">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
           <div className="md:col-span-5 space-y-4">

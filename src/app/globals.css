@@ -29,8 +29,6 @@
     --chart-4: 43 74% 66%;
     --chart-5: 340 75% 55%;
     --radius: 0.85rem;
-    --cursor-x: 50vw;
-    --cursor-y: 35vh;
   }
 
   .dark {
@@ -71,41 +69,38 @@
 }
 
 /* ============================================================================
-   PREMIUM 3D GLASSMORPHISM DESIGN SYSTEM
-   Multi-tier depth hierarchy: base -> surface -> elevated -> floating -> accent
+   HIGH-PERFORMANCE 3D GLASSMORPHISM DESIGN SYSTEM
+   Reserve expensive backdrop-filter ONLY for floating overlays (nav, modals, hero chips).
+   Cards & pills use crisp layered translucent gradients + specular rim highlights for 60 FPS.
    ============================================================================ */
 
 @layer utilities {
-  /* Tier 1: Recessed / Subtle Ambient Glass */
+  /* Tier 1: Recessed / Subtle Translucent Surface (zero GPU blur cost) */
   .glass-tier-1 {
     background: linear-gradient(
       145deg,
-      rgba(255, 255, 255, 0.045) 0%,
-      rgba(255, 255, 255, 0.015) 100%
+      rgba(255, 255, 255, 0.048) 0%,
+      rgba(14, 17, 27, 0.72) 100%
     );
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.085);
     box-shadow:
       inset 0 1px 0 0 rgba(255, 255, 255, 0.08),
-      0 8px 24px -6px rgba(0, 0, 0, 0.35);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+      0 8px 22px -6px rgba(0, 0, 0, 0.35);
   }
 
-  /* Tier 2: Standard Interactive Glass Card */
+  /* Tier 2: Interactive Glass Card (zero nested blur cost) */
   .glass-tier-2 {
     background: linear-gradient(
       145deg,
-      rgba(255, 255, 255, 0.07) 0%,
-      rgba(17, 20, 32, 0.58) 55%,
-      rgba(255, 255, 255, 0.025) 100%
+      rgba(255, 255, 255, 0.075) 0%,
+      rgba(15, 18, 30, 0.84) 55%,
+      rgba(255, 255, 255, 0.03) 100%
     );
     border: 1px solid rgba(255, 255, 255, 0.13);
     box-shadow:
       inset 0 1px 0 0 rgba(255, 255, 255, 0.14),
-      inset 0 0 24px 0 rgba(255, 255, 255, 0.02),
-      0 14px 38px -8px rgba(0, 0, 0, 0.48);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
+      inset 0 0 20px 0 rgba(255, 255, 255, 0.02),
+      0 14px 36px -8px rgba(0, 0, 0, 0.48);
   }
 
   /* Tier 3: Elevated / Featured 3D Glass Panel */
@@ -113,58 +108,56 @@
     background: linear-gradient(
       135deg,
       rgba(255, 255, 255, 0.095) 0%,
-      rgba(16, 19, 30, 0.68) 50%,
-      rgba(139, 92, 246, 0.05) 100%
+      rgba(14, 17, 29, 0.88) 52%,
+      rgba(139, 92, 246, 0.07) 100%
     );
     border: 1px solid rgba(255, 255, 255, 0.18);
     box-shadow:
       inset 0 1px 1px 0 rgba(255, 255, 255, 0.2),
       inset 0 -1px 0 0 rgba(255, 255, 255, 0.04),
-      0 24px 60px -12px rgba(0, 0, 0, 0.6),
-      0 0 32px -12px rgba(139, 92, 246, 0.18);
-    backdrop-filter: blur(22px) saturate(140%);
-    -webkit-backdrop-filter: blur(22px) saturate(140%);
+      0 22px 54px -12px rgba(0, 0, 0, 0.6),
+      0 0 28px -12px rgba(139, 92, 246, 0.2);
   }
 
-  /* Tier 4: Floating Navigation / Overlay Pill Glass */
+  /* Tier 4: True Frosted Glass ONLY for Floating Nav, Modals & Hero Floating Badges */
   .glass-floating {
     background: linear-gradient(
       180deg,
-      rgba(16, 18, 28, 0.78) 0%,
-      rgba(10, 12, 19, 0.72) 100%
+      rgba(16, 18, 28, 0.82) 0%,
+      rgba(10, 12, 19, 0.78) 100%
     );
-    border: 1px solid rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.16);
     box-shadow:
       inset 0 1px 0 0 rgba(255, 255, 255, 0.18),
-      0 16px 40px -10px rgba(0, 0, 0, 0.65);
-    backdrop-filter: blur(24px) saturate(160%);
-    -webkit-backdrop-filter: blur(24px) saturate(160%);
+      0 14px 36px -10px rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
   }
 
   /* Tier Accent: Milestone / Highlight Tinted Glass */
   .glass-accent {
     background: linear-gradient(
       135deg,
-      rgba(161, 0, 255, 0.12) 0%,
-      rgba(15, 17, 28, 0.74) 48%,
-      rgba(56, 189, 248, 0.08) 100%
+      rgba(161, 0, 255, 0.14) 0%,
+      rgba(15, 17, 28, 0.88) 48%,
+      rgba(56, 189, 248, 0.09) 100%
     );
     border: 1px solid rgba(192, 132, 252, 0.28);
     box-shadow:
       inset 0 1px 0 0 rgba(255, 255, 255, 0.2),
-      0 26px 64px -12px rgba(0, 0, 0, 0.65),
-      0 0 48px -16px rgba(161, 0, 255, 0.28);
-    backdrop-filter: blur(22px) saturate(150%);
-    -webkit-backdrop-filter: blur(22px) saturate(150%);
+      0 24px 56px -12px rgba(0, 0, 0, 0.65),
+      0 0 42px -16px rgba(161, 0, 255, 0.28);
   }
 
-  /* Glass Pill / Button Surface */
+  /* Glass Pill / Button Surface (lightweight, zero blur pass) */
   .glass-pill {
-    background: rgba(255, 255, 255, 0.055);
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.07) 0%,
+      rgba(255, 255, 255, 0.03) 100%
+    );
     border: 1px solid rgba(255, 255, 255, 0.14);
-    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.15);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
   }
 
   /* 3D Perspective utilities */
@@ -200,22 +193,17 @@
   background-size: 56px 56px;
 }
 
-/* Subtle SVG film grain overlay */
-.bg-noise-subtle {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
-}
-
 .editorial-section-divider {
   border-top: 1px solid rgba(255, 255, 255, 0.07);
 }
 
-/* Smooth float keyframes for 3D floating badges/panels */
+/* Smooth GPU-composited float keyframes */
 @keyframes float-slow {
   0%, 100% {
     transform: translate3d(0, 0px, 0);
   }
   50% {
-    transform: translate3d(0, -10px, 0);
+    transform: translate3d(0, -8px, 0);
   }
 }
 
@@ -224,18 +212,7 @@
     transform: translate3d(0, 0px, 0);
   }
   50% {
-    transform: translate3d(0, 8px, 0);
-  }
-}
-
-@keyframes pulse-ambient {
-  0%, 100% {
-    opacity: 0.35;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.55;
-    transform: scale(1.06);
+    transform: translate3d(0, 7px, 0);
   }
 }
 
@@ -247,10 +224,6 @@
   animation: float-delayed 7.5s ease-in-out 1.2s infinite;
 }
 
-.animate-pulse-ambient {
-  animation: pulse-ambient 10s ease-in-out infinite;
-}
-
 /* Desktop custom cursor hiding ONLY when body has custom-cursor-active */
 @media (pointer: fine) {
   body.custom-cursor-active,
@@ -258,7 +231,8 @@
   body.custom-cursor-active button,
   body.custom-cursor-active [role="button"],
   body.custom-cursor-active input,
-  body.custom-cursor-active textarea {
+  body.custom-cursor-active textarea,
+  body.custom-cursor-active select {
     cursor: none !important;
   }
 }
@@ -268,8 +242,7 @@
     scroll-behavior: auto;
   }
   .animate-float-slow,
-  .animate-float-delayed,
-  .animate-pulse-ambient {
+  .animate-float-delayed {
     animation: none !important;
   }
   *,

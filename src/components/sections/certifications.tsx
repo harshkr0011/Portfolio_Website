@@ -225,7 +225,7 @@ const Certifications = () => {
                     )}
                   </div>
 
-                  <div className="flex items-center gap-2 pt-1">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
                     {cert.image && (
                       <button
                         type="button"
@@ -241,7 +241,7 @@ const Certifications = () => {
                         href={cert.link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-violet-300 hover:text-violet-200 ml-auto"
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-violet-300 hover:text-violet-200"
                       >
                         Verify Credential
                         <ExternalLink className="w-3.5 h-3.5" />
