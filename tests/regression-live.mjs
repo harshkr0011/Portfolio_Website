@@ -105,7 +105,8 @@ async function main() {
       { path: '/blog/scalable-apis-nodejs-news', expectedStatus: 200 },
       { path: '/projects/pharmacare', expectedStatus: 200 },
       { path: '/projects/nonexistent-slug', expectedStatus: 404 },
-      { path: '/HK_Resume.pdf', expectedStatus: 200 },
+      { path: '/HK_Resume_Special.pdf', expectedStatus: 200 },
+      { path: '/HK_Resume.pdf', expectedStatus: 404 },
       { path: '/robots.txt', expectedStatus: 200 },
       { path: '/sitemap.xml', expectedStatus: 200 },
     ];

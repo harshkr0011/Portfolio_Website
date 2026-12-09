@@ -151,8 +151,7 @@ export const personalInfo = {
   domain: 'https://harshkr0011.in',
   vercelMirror: 'https://portfolio-website-plum-six-99.vercel.app',
   email: 'harshkr0011@gmail.com',
-  resumeUrl: '/HK_Resume.pdf',
-  alternateResumeUrl: '/HK_Resume1.pdf',
+  resumeUrl: '/HK_Resume_Special.pdf',
   photoUrl: '/assets/profile/harsh-professional.jpg',
   outdoorPhotoUrl: '/assets/profile/harsh-outdoor.jpg',
   languages: [

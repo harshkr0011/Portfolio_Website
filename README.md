@@ -108,7 +108,7 @@ Portfolio_Website/
 ├── public/
 │   ├── assets/                 # Profile, project, certificate, and organization assets
 │   ├── Favicon.jpg / .ico      # Site icons
-│   └── HK_Resume.pdf           # Resume PDF
+│   └── HK_Resume_Special.pdf   # Resume PDF
 ├── src/
 │   ├── ai/                     # Genkit AI setup & personalized-welcome flow
 │   ├── app/

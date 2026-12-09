@@ -8,6 +8,7 @@ import { Menu, FileText, ArrowUpRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger, SheetTitle, SheetDescription } from '@/components/ui/sheet';
 import Logo from './logo';
+import { personalInfo } from '@/data/profile';
 import { cn } from '@/lib/utils';
 
 export const navItems = [
@@ -157,7 +158,7 @@ const Header = () => {
             Blog
           </Link>
           <a
-            href="/HK_Resume.pdf"
+            href={personalInfo.resumeUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-gradient-to-r from-violet-600/90 to-indigo-600/90 hover:from-violet-500 hover:to-indigo-500 text-white border border-violet-300/35 shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_8px_20px_rgba(124,58,237,0.35)] transition-all hover:-translate-y-0.5"
@@ -171,7 +172,7 @@ const Header = () => {
         {/* Mobile Nav */}
         <div className="lg:hidden flex items-center gap-2">
           <a
-            href="/HK_Resume.pdf"
+            href={personalInfo.resumeUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold glass-pill text-foreground"
@@ -233,7 +234,7 @@ const Header = () => {
                 </nav>
                 <div className="mt-auto pt-4 border-t border-white/10">
                   <a
-                    href="/HK_Resume.pdf"
+                    href={personalInfo.resumeUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-violet-600 hover:bg-violet-500 text-white shadow-[0_8px_24px_rgba(124,58,237,0.35)]"
