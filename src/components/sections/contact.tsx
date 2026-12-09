@@ -207,7 +207,7 @@ const ContactSection = () => {
                   { href: 'https://www.linkedin.com/in/harsh-kumar-1b359b21a/', label: 'LinkedIn', icon: Linkedin },
                   { href: 'https://github.com/harshkr0011', label: 'GitHub', icon: Github },
                   { href: 'https://x.com/Harshkr04_19?t=mJRp9uIuzQINXol5pjV3DA&s=08', label: 'X / Twitter', icon: Twitter },
-                  { href: 'https://www.instagram.com/kaushik0419?igsh=c2t0dXl2OGFqcXBr', label: 'Instagram', icon: Instagram },
+                  { href: 'https://www.instagram.com/harshkr0011/', label: 'Instagram', icon: Instagram },
                   { href: 'https://www.facebook.com/share/16gagkwwCt/', label: 'Facebook', icon: Facebook },
                   { href: 'https://www.youtube.com/@KnowledgeWallahHarsh', label: 'YouTube', icon: Youtube },
                 ].map((s) => (
