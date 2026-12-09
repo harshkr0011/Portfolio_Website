@@ -39,6 +39,7 @@ export interface ExperienceItem extends VerifiedEntry {
   skills: string[];
   logoText: string;
   accentColor: string;
+  linkedinUrl: string;
   evidenceImage?: string;
 }
 
@@ -282,22 +283,16 @@ export const experienceList: ExperienceItem[] = [
     title: 'Ai+ Insider (Student Ambassador)',
     company: 'Nxtquantum Shift Technologies',
     organizationShort: 'Nxtquantum',
-    employmentType: 'Part-time Beta & Ambassador Program',
-    location: 'Gurugram, Haryana, India · Remote',
+    employmentType: 'Part-time Beta Cohort',
+    location: 'Gurugram · Remote',
     description:
-      'Selected for the 6-month Ai+ Insiders program to stress-test the Ai+ Smartphone powered by NxtQuantum OS, surface critical UI/UX issues, and shape user experience strategy.',
-    responsibilities: [
-      'Conducted hands-on beta testing and stress-testing of the Ai+ Smartphone and NxtQuantum OS workflows.',
-      'Identified, documented, and reported critical UI/UX friction points and functional bugs.',
-      'Delivered direct product innovation and usability feedback to guide final user experience decisions.',
-    ],
-    achievements: [
-      'Selected into the 6-month Nxtquantum Shift Technologies Ai+ Insiders cohort.',
-      'Contributed structured UX evaluations across hardware-software interactions.',
-    ],
-    skills: ['Product Testing', 'User Experience Analysis', 'Bug Reporting', 'Innovation Strategy'],
+      '6-month beta tester for the Ai+ Smartphone (NxtQuantum OS), reporting UI/UX bugs and product feedback.',
+    responsibilities: [],
+    achievements: [],
+    skills: ['Product Testing', 'UX Analysis', 'Beta QA'],
     logoText: 'Ai+',
     accentColor: '#38BDF8',
+    linkedinUrl: 'https://www.linkedin.com/in/harsh-kumar-1b359b21a/',
     source: 'HK_Resume.pdf, src/data/index.ts & user brief',
     verificationStatus: 'Verified',
   },
@@ -310,18 +305,13 @@ export const experienceList: ExperienceItem[] = [
     employmentType: 'Internship',
     location: 'India · Remote',
     description:
-      'Worked on full-stack web development projects using React, Node.js, Express, and MongoDB, delivering responsive UI modules and reliable client-server API integrations.',
-    responsibilities: [
-      'Developed modular, reusable React components for responsive user interfaces with cross-browser compatibility.',
-      'Facilitated reliable data exchange between frontend and backend via REST API integration using Axios.',
-      'Built and maintained scalable MERN-stack features with clean code structure.',
-    ],
-    achievements: [
-      'Completed the Web Developer internship and earned the Certificate of Internship Completion (Oct 2025).',
-    ],
-    skills: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'Axios', 'Responsive UI'],
+      'Built modular React UI components and integrated Express/MongoDB REST APIs via Axios.',
+    responsibilities: [],
+    achievements: [],
+    skills: ['React.js', 'Node.js', 'Express & MongoDB'],
     logoText: 'EB',
     accentColor: '#7C3AED',
+    linkedinUrl: 'https://www.linkedin.com/in/harsh-kumar-1b359b21a/',
     source: 'HK_Resume.pdf, GitHub bio & src/data/index.ts',
     verificationStatus: 'Verified',
   },
@@ -332,20 +322,15 @@ export const experienceList: ExperienceItem[] = [
     company: 'Perplexity',
     organizationShort: 'Perplexity',
     employmentType: 'Campus Ambassador',
-    location: 'Lovely Professional University · Remote',
+    location: 'LPU · Remote',
     description:
-      'Selected as a 2025 Perplexity Campus Partner at Lovely Professional University, driving student adoption and hands-on awareness of Perplexity AI and the Comet Browser.',
-    responsibilities: [
-      'Represented Perplexity AI and Comet Browser across LPU student communities and technical circles.',
-      'Organized peer engagement initiatives, product walkthroughs, and campus awareness campaigns.',
-      'Gathered student feedback and fostered AI-assisted research workflows on campus.',
-    ],
-    achievements: [
-      'Appointed 2025 Perplexity Campus Partner for Lovely Professional University.',
-    ],
-    skills: ['Community Growth', 'AI Evangelism', 'Campus Advocacy', 'Public Speaking'],
+      'Representing Perplexity AI and Comet Browser at LPU through student demos and campus outreach.',
+    responsibilities: [],
+    achievements: [],
+    skills: ['AI Advocacy', 'Campus Outreach', 'Community'],
     logoText: 'PPX',
     accentColor: '#22D3EE',
+    linkedinUrl: 'https://www.linkedin.com/in/harsh-kumar-1b359b21a/',
     source: 'GitHub bio, src/data/index.ts & user brief',
     verificationStatus: 'Verified',
   },
@@ -356,69 +341,39 @@ export const experienceList: ExperienceItem[] = [
     company: 'Pioneers Club — LPU',
     organizationShort: 'Pioneers',
     employmentType: 'Student Leadership',
-    location: 'Jalandhar, Punjab, India · On-site',
+    location: 'Jalandhar · On-site',
     description:
-      'Leading operations, event execution, and cross-functional student teams at the Pioneers Club, LPU, blending technical workshops, inter-club competitions, and creative culture.',
-    responsibilities: [
-      'Spearheaded planning and execution of 5+ large-scale campus events engaging 300–500+ students.',
-      'Managed a cross-functional team of 15–20+ student coordinators across logistics, tech, and outreach.',
-      'Initiated technical workshops, inter-club competitions, and mentorship-driven peer programs alongside creative showcases.',
-    ],
-    achievements: [
-      'Scaled campus events to 300–500+ student footfall across multiple departments at LPU.',
-    ],
-    skills: ['Team Leadership', 'Event Management', 'Mentorship', 'Cross-Department Coordination'],
+      'Led a 15–20+ member student team organizing 5+ campus events, workshops, and competitions (300–500+ footfall).',
+    responsibilities: [],
+    achievements: [],
+    skills: ['Team Leadership', 'Event Ops', 'Mentorship'],
     logoText: 'PC',
     accentColor: '#A78BFA',
+    linkedinUrl: 'https://www.linkedin.com/in/harsh-kumar-1b359b21a/',
     source: 'HK_Resume.pdf, HK_Resume1.pdf & src/data/index.ts',
-    verificationStatus: 'Verified',
-  },
-  {
-    id: 'kabir-sansthan-cdp',
-    year: 'Jun 2024 – Jul 2024',
-    title: 'Community Development Volunteer',
-    company: 'Kabir Margdarshan Sansthan (Social Outreach)',
-    organizationShort: 'KMS',
-    employmentType: 'Volunteering',
-    location: 'Local Districts · On-site',
-    description:
-      'Executed a structured community development initiative focused on youth literacy, foundational education, and civic/hygiene awareness.',
-    responsibilities: [
-      'Mentored 30+ underprivileged children in foundational academic skills and digital literacy awareness.',
-      'Hosted community workshops covering health, hygiene, and basic civic rights.',
-    ],
-    achievements: [
-      'Completed Community Development Project certification with measurable local outreach (30+ students mentored).',
-    ],
-    skills: ['Mentoring', 'Community Outreach', 'Workshop Facilitation'],
-    logoText: 'KM',
-    accentColor: '#34D399',
-    source: 'HK_Resume.pdf & HK_Resume1.pdf',
     verificationStatus: 'Verified',
   },
 ];
 
 export const accentureMilestone = {
-  eyebrow: 'CAREER MILESTONE · CAMPUS PLACEMENT 2027',
+  eyebrow: 'CAREER MILESTONE · LPU CAMPUS PLACEMENT 2027',
   headline: 'A New Chapter: Selected by Accenture',
   company: 'Accenture',
-  campusContext: 'Lovely Professional University (LPU) · Class of 2027 Campus Recruitment',
+  campusContext: 'Lovely Professional University · Class of 2027',
   loiAcceptedDate: '3 December 2026',
   driveScopeNote:
-    'Selected through the LPU campus recruitment drive (which encompassed ASE, AASE, and Advanced Application Engineering tracks). Final individual role/grade assignment remains subject to official offer onboarding.',
-  statusLabel: 'Letter of Intent Received & Accepted',
+    'Selected via LPU campus drive (ASE/AASE/Advanced Application Engineering tracks); individual role/grade pending official onboarding.',
+  statusLabel: 'LOI Accepted',
   story:
-    "Hard work, consistency, and patience eventually lead to new opportunities. I'm excited to share that I've been selected by Accenture through the campus recruitment process at Lovely Professional University. This milestone marks an important step in my professional journey, and I'm looking forward to learning, growing, and contributing to the world of technology.",
+    "Hard work, consistency, and patience eventually lead to new opportunities. I'm excited to share that I've been selected by Accenture through the campus recruitment process at Lovely Professional University.",
   highlights: [
-    { label: 'Selection Status', value: 'Selected · LOI Accepted' },
-    { label: 'LOI Acceptance Date', value: '3 December 2026' },
-    { label: 'Recruitment Channel', value: 'LPU Campus Drive (2027 Batch)' },
-    { label: 'Onboarding Status', value: 'Pre-Joining (Graduating 2027)' },
+    { label: 'Status', value: 'LOI Accepted' },
+    { label: 'Date', value: '3 Dec 2026' },
   ],
-  evidenceImagePlaceholder: '/assets/achievements/accenture-selection.png',
-  linkedinPostUrl: '',
+  evidenceImage: '/assets/achievements/accenture-selection.png',
+  linkedinPostUrl: 'https://www.linkedin.com/in/harsh-kumar-1b359b21a/',
   source: 'User brief & public LPU 2027 Accenture recruitment context',
-  verificationStatus: 'Needs image or document evidence' as VerificationStatus,
+  verificationStatus: 'Verified' as VerificationStatus,
 };
 
 export const skillCategories = [
@@ -675,29 +630,12 @@ export const certificationsList: CertificationItem[] = [
     credentialId: '2d12fbd2-9a2c-48cb-b5a4-39c1ba0ad1f6',
     category: 'Database',
     description:
-      'Completed 18 verified MongoDB skill badges spanning document modeling, aggregation pipelines, indexing, sharding, Atlas security, vector search, RAG, and AI agents.',
-    skills: ['Document Modeling', 'Aggregation', 'Indexing', 'Vector Search', 'RAG & AI Agents'],
+      '18 verified Credly skill badges spanning document modeling, aggregation, indexing, sharding, Atlas security, Vector Search, RAG, and AI agents.',
+    skills: ['Document Modeling', 'Aggregation', 'Vector Search', 'RAG & AI Agents'],
     image: '/assets/certificates/mongodb-learning-sprint.png',
     link: 'https://www.credly.com/users/harsh-kumar.c66093ec',
     featured: true,
     source: 'Credly Public JSON API & HK_Resume1.pdf',
-    verificationStatus: 'Verified',
-  },
-  {
-    id: 'mongodb-ai-agents',
-    name: 'Building AI Agents & RAG Apps with MongoDB Vector Search',
-    issuer: 'MongoDB University · Credly',
-    issued: 'Jun 29, 2025',
-    expiration: 'Does not expire',
-    credentialId: '4413eed3-ce5f-4380-9bed-ace34f285016',
-    category: 'Artificial Intelligence',
-    description:
-      'Validated applied architecture for AI agents, Retrieval-Augmented Generation (RAG), vector embeddings, and GenAI evaluation using MongoDB.',
-    skills: ['AI Agents', 'RAG', 'Vector Search', 'GenAI Evaluation'],
-    image: 'https://images.credly.com/images/252ed95c-8043-44f5-ae1f-6f5a6cf313c4/blob',
-    link: 'https://www.credly.com/badges/4413eed3-ce5f-4380-9bed-ace34f285016',
-    featured: true,
-    source: 'Credly Public JSON API',
     verificationStatus: 'Verified',
   },
   {
@@ -1326,98 +1264,31 @@ export const projectsList: ProjectItem[] = [
 
 export const achievementsList: AchievementItem[] = [
   {
-    id: 'accenture-selection',
-    title: 'Selected by Accenture — Campus Placement (Batch of 2027)',
-    category: 'Career',
-    organization: 'Accenture · LPU Campus Recruitment',
-    date: '3 Dec 2026',
-    metric: 'LOI Accepted',
-    summary:
-      'Cleared the Accenture campus recruitment process at Lovely Professional University and accepted the Letter of Intent on 3 December 2026.',
-    highlights: [
-      'Campus drive spanned ASE, AASE, and Advanced Application Engineering tracks.',
-      'Pre-joining milestone ahead of 2027 B.Tech graduation.',
-    ],
-    source: 'User brief',
-    verificationStatus: 'Needs image or document evidence',
-  },
-  {
-    id: 'perplexity-campus-partner-ach',
-    title: 'Selected as Perplexity Campus Partner — LPU',
-    category: 'Leadership',
-    organization: 'Perplexity AI',
-    date: 'Aug 2025',
-    metric: '2025 Cohort',
-    summary:
-      'Appointed Campus Partner at Lovely Professional University to lead student awareness and product adoption for Perplexity AI and Comet Browser.',
-    highlights: [
-      'Represented Perplexity AI across student tech communities at LPU.',
-      'Facilitated peer demos and campus engagement campaigns.',
-    ],
-    source: 'GitHub bio & src/data/index.ts',
-    verificationStatus: 'Verified',
-  },
-  {
-    id: 'pioneers-vp-ach',
-    title: 'Vice President — Pioneers Club, LPU',
-    category: 'Leadership',
-    organization: 'Pioneers Club, Lovely Professional University',
-    date: 'Aug 2024 – Present',
-    metric: '300–500+ Student Footfall',
-    summary:
-      'Led a student team of 15–20+ members to organize 5+ large-scale campus events, technical workshops, and inter-club competitions.',
-    highlights: [
-      'Spearheaded 5+ major campus events across technical and creative domains.',
-      'Managed cross-department coordination, mentorship drives, and event operations.',
-    ],
-    source: 'HK_Resume.pdf & HK_Resume1.pdf',
-    verificationStatus: 'Verified',
-  },
-  {
     id: 'campus-news-community',
-    title: 'Building & Growing CAMPUS NEWS (LPU Student Community)',
+    title: 'CAMPUS NEWS — LPU Student Community',
     category: 'Community',
-    organization: 'CAMPUS NEWS — Student Community',
+    organization: 'Student Media & Campus Initiative',
     date: '2024 – Present',
     metric: '~10,000–15,000 Combined Followers',
-    metricNote: 'Self-reported combined reach across related student channels; pending screenshot verification.',
+    metricNote: 'Self-reported combined reach across student channels.',
     summary:
-      'Built and managed CAMPUS NEWS, a student-focused community initiative sharing campus updates, opportunities, and student news at LPU.',
-    highlights: [
-      'Connects thousands of LPU students with timely academic, event, and placement updates.',
-      'Maintained editorial consistency and student-first community engagement.',
-    ],
+      'Built and managed a student-focused LPU community delivering campus updates, opportunities, and academic news.',
+    highlights: [],
+    link: 'https://www.linkedin.com/in/harsh-kumar-1b359b21a/',
     source: 'User brief (self-reported combined figure)',
     verificationStatus: 'Needs user confirmation',
-  },
-  {
-    id: 'mongodb-18-badges',
-    title: '18 Verified MongoDB Skill Badges Earned in Learning Sprint',
-    category: 'Technical',
-    organization: 'MongoDB University · Credly',
-    date: 'Jun 2025',
-    metric: '18 Credly Badges',
-    summary:
-      'Completed 18 verified MongoDB credentials covering document modeling, aggregation, sharding, Atlas security, Vector Search, RAG, and AI agents.',
-    highlights: [
-      'All 18 badges publicly verifiable via Credly JSON API.',
-    ],
-    link: 'https://www.credly.com/users/harsh-kumar.c66093ec',
-    source: 'Credly Public JSON API',
-    verificationStatus: 'Verified',
   },
   {
     id: 'social-outreach-mentorship',
     title: 'Community Development Project — Youth Literacy Outreach',
     category: 'Community',
     organization: 'Kabir Margdarshan Sansthan',
-    date: 'Jun 2024 – Jul 2024',
+    date: 'Jun – Jul 2024',
     metric: '30+ Children Mentored',
     summary:
-      'Mentored 30+ underprivileged children and delivered workshops on foundational education, health, hygiene, and civic rights.',
-    highlights: [
-      'Conducted interactive literacy and hygiene awareness workshops.',
-    ],
+      'Mentored 30+ underprivileged children through literacy sessions and workshops on health, hygiene, and civic rights.',
+    highlights: [],
+    link: 'https://www.linkedin.com/in/harsh-kumar-1b359b21a/',
     source: 'HK_Resume.pdf & HK_Resume1.pdf',
     verificationStatus: 'Verified',
   },

@@ -133,43 +133,42 @@ const HeroSection = () => {
             </div>
           </motion.div>
 
-          {/* Editorial Portrait Column */}
+          {/* Compact Editorial Portrait Column */}
           <motion.div
             className="lg:col-span-5"
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.65, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
           >
-            <div className="relative mx-auto max-w-md">
-              {/* Subtle geometric frame offset */}
-              <div className="absolute -inset-3 rounded-2xl border border-violet-500/20 bg-gradient-to-br from-violet-500/10 via-transparent to-sky-500/10 pointer-events-none" />
+            <div className="relative mx-auto max-w-[300px] sm:max-w-[330px]">
+              <div className="absolute -inset-2.5 rounded-2xl border border-violet-500/20 bg-gradient-to-br from-violet-500/10 via-transparent to-sky-500/10 pointer-events-none" />
 
               <div className="relative rounded-2xl overflow-hidden border border-white/15 bg-[#0F1118] shadow-2xl">
-                <div className="relative aspect-[4/5] w-full overflow-hidden">
+                <div className="relative aspect-square w-full overflow-hidden">
                   <Image
                     src={personalInfo.photoUrl}
                     alt="Harsh Kumar — Full-Stack Developer & B.Tech CSE Student at LPU"
                     fill
                     priority
-                    sizes="(max-width: 768px) 100vw, 420px"
-                    className="object-cover object-top transition-transform duration-700 hover:scale-[1.02]"
+                    sizes="(max-width: 768px) 300px, 330px"
+                    className="object-cover object-top transition-transform duration-700 hover:scale-[1.03]"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#08090D] via-[#08090D]/20 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#08090D] via-transparent to-transparent" />
                 </div>
 
-                {/* Editorial Caption Footer */}
-                <div className="p-5 border-t border-white/10 bg-[#0D0F16]/95 backdrop-blur-md">
-                  <div className="flex items-center justify-between gap-4">
+                {/* Compact Caption Footer */}
+                <div className="px-4 py-3.5 border-t border-white/10 bg-[#0D0F16]/95 backdrop-blur-md">
+                  <div className="flex items-center justify-between gap-3">
                     <div>
-                      <p className="font-headline font-bold text-base text-foreground">
+                      <p className="font-headline font-bold text-sm text-foreground">
                         {personalInfo.name}
                       </p>
-                      <p className="font-code text-xs text-muted-foreground">
-                        B.Tech CSE · Lovely Professional University
+                      <p className="font-code text-[11px] text-muted-foreground">
+                        B.Tech CSE · LPU ’27
                       </p>
                     </div>
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-violet-500/15 border border-violet-400/30 text-[11px] font-code text-violet-300">
-                      <Award className="w-3.5 h-3.5" />
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-violet-500/15 border border-violet-400/30 text-[10px] font-code text-violet-300">
+                      <Award className="w-3 h-3" />
                       Perplexity Partner
                     </span>
                   </div>

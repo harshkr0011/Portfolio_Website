@@ -30,7 +30,6 @@ import { cn } from '@/lib/utils';
 const filterCategories: ('All' | CertificationCategory)[] = [
   'All',
   'Database',
-  'Artificial Intelligence',
   'Web Development',
   'Software Engineering',
   'Cloud & Networking',

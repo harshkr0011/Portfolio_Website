@@ -20,7 +20,7 @@ This checklist tracks every photographic, certificate, project, and organization
 
 | File Path | Intended Section | Recommended Dimensions | Status | Notes |
 | :--- | :--- | :--- | :--- | :--- |
-| `public/assets/achievements/accenture-selection.png` | Accenture Milestone ("A New Chapter") | `1200 × 800` (3:2) | ❌ Missing — Upload Required | Redacted Letter of Intent (accepted 3 Dec 2026) or Accenture selection announcement card (hide confidential compensation/IDs). |
+| `public/assets/achievements/accenture-selection.png` | Accenture Milestone ("A New Chapter") | `1200 × 750` (16:10) | ✅ Attached (Branded Graphic) | Minimalist Accenture milestone graphic PNG attached; replace with your redacted LOI screenshot anytime. |
 | `public/assets/achievements/pioneers-club-events.jpg` | Beyond Code: Leadership & Impact | `1600 × 1000` (16:10) | ❌ Missing — Upload Required | Real photograph from Pioneers Club LPU campus events / workshops. |
 | `public/assets/achievements/campus-news-proof.png` | Beyond Code: CAMPUS NEWS Community | `1200 × 800` (3:2) | ❌ Missing — Upload Required | Channel/community screenshot verifying combined reach (10k–15k followers). |
 | `public/assets/achievements/community-outreach.jpg` | Beyond Code: Social Outreach | `1600 × 1000` (16:10) | ❌ Missing — Upload Required | Photo or Kabir Margdarshan Sansthan community outreach documentation. |

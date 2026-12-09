@@ -95,7 +95,7 @@ const ProjectsSection = () => {
   );
 
   const catalogProjects = useMemo(() => {
-    const nonFlagship = projectsList;
+    const nonFlagship = projectsList.filter((p) => typeof p.featuredRank !== 'number');
     if (activeCategory === 'All') return nonFlagship;
     return nonFlagship.filter((p) => p.category === activeCategory);
   }, [activeCategory]);
@@ -231,7 +231,7 @@ const ProjectsSection = () => {
         <div className="space-y-6 pt-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <h3 className="font-headline text-2xl font-bold text-foreground">
-              Explore All Verified Projects
+              More Engineering Projects
             </h3>
             <div className="flex flex-wrap gap-2">
               {categories.map((cat) => (
