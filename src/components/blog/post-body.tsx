@@ -5,6 +5,7 @@ import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
 import { vscDarkPlus } from 'react-syntax-highlighter/dist/esm/styles/prism';
 import remarkGfm from 'remark-gfm';
 import { slugify } from '@/lib/utils';
+import { isExternalHttpUrl, isSafeImageSrc } from '@/lib/security';
 import Image from 'next/image';
 
 const PostBody = ({ content }: { content: string }) => {
@@ -24,9 +25,32 @@ const PostBody = ({ content }: { content: string }) => {
             return <h3 id={id} {...props} className="font-headline" />;
           },
           p: ({ node, ...props }) => <p className="text-muted-foreground" {...props} />,
-          a: ({ node, ...props }) => <a className="text-primary hover:underline" {...props} />,
-          img: ({node, ...props}) => {
-             return <Image src={props.src || ""} alt={props.alt || ""} width={1200} height={800} className="rounded-lg shadow-md" data-ai-hint="blog post image" />
+          a: ({ node, href, ...props }) => {
+            const external = isExternalHttpUrl(href);
+            return (
+              <a
+                href={href}
+                target={external ? '_blank' : undefined}
+                rel={external ? 'noopener noreferrer' : undefined}
+                className="text-primary hover:underline"
+                {...props}
+              />
+            );
+          },
+          img: ({ node, src, alt }) => {
+            if (!isSafeImageSrc(src)) {
+              return null;
+            }
+            return (
+              <Image
+                src={src!}
+                alt={alt || ''}
+                width={1200}
+                height={800}
+                className="rounded-lg shadow-md"
+                data-ai-hint="blog post image"
+              />
+            );
           },
           code({ className, children, ...props }) {
             const match = /language-(\w+)/.exec(className || '');

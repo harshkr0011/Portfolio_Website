@@ -3,6 +3,7 @@ import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import ClientShell from '@/components/shared/client-shell';
 import { personalInfo, socialLinks } from '@/data/profile';
+import { safeJsonLd } from '@/lib/security';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://harshkr0011.in'),
@@ -96,7 +97,7 @@ export default function RootLayout({
         <link rel="icon" href="/Favicon1.ico" />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: safeJsonLd(personJsonLd) }}
         />
       </head>
       <body className="font-body antialiased bg-[#08090D] text-foreground">

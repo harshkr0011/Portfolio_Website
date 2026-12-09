@@ -3,7 +3,6 @@
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import * as z from 'zod';
 import { motion } from 'framer-motion';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -18,13 +17,24 @@ import {
 import { useToast } from '@/hooks/use-toast';
 import { submitContactForm } from '@/app/actions';
 import { personalInfo } from '@/data/profile';
+import {
+  BUDGET_OPTIONS,
+  INQUIRY_TYPES,
+  TIMELINE_OPTIONS,
+  contactFormSchema,
+  type ContactFormPayload,
+} from '@/lib/security';
 import TiltGlassCard from '@/components/shared/tilt-glass-card';
+import { cn } from '@/lib/utils';
 import {
   Loader2,
   Github,
   Linkedin,
   Twitter,
   Youtube,
+  Instagram,
+  Facebook,
+  MessageSquare,
   Mail,
   FileText,
   Copy,
@@ -33,28 +43,29 @@ import {
   ExternalLink,
 } from 'lucide-react';
 
-const formSchema = z.object({
-  name: z.string().min(2, { message: 'Name must be at least 2 characters.' }),
-  email: z.string().email({ message: 'Please enter a valid email address.' }),
-  subject: z.string().max(120).optional(),
-  message: z.string().min(10, { message: 'Message must be at least 10 characters.' }),
-});
-
 const ContactSection = () => {
   const { toast } = useToast();
   const [copied, setCopied] = useState(false);
+  const [discordCopied, setDiscordCopied] = useState(false);
 
-  const form = useForm<z.infer<typeof formSchema>>({
-    resolver: zodResolver(formSchema),
+  const form = useForm<ContactFormPayload>({
+    resolver: zodResolver(contactFormSchema),
     defaultValues: {
       name: '',
       email: '',
+      company: '',
+      contactHandle: '',
+      inquiryType: '',
+      timeline: '',
+      budget: '',
       subject: '',
       message: '',
     },
   });
 
   const { isSubmitting } = form.formState;
+  const selectedInquiry = form.watch('inquiryType');
+  const messageLength = form.watch('message')?.length || 0;
 
   const copyEmail = async () => {
     try {
@@ -73,7 +84,24 @@ const ContactSection = () => {
     }
   };
 
-  async function onSubmit(values: z.infer<typeof formSchema>) {
+  const copyDiscord = async () => {
+    try {
+      await navigator.clipboard.writeText('harshkr0011');
+      setDiscordCopied(true);
+      setTimeout(() => setDiscordCopied(false), 2000);
+      toast({
+        title: 'Discord handle copied',
+        description: 'Username "harshkr0011" copied — add me on Discord!',
+      });
+    } catch {
+      toast({
+        title: 'Discord Username',
+        description: 'harshkr0011',
+      });
+    }
+  };
+
+  async function onSubmit(values: ContactFormPayload) {
     try {
       const result = await submitContactForm(values);
       if (result.success) {
@@ -116,7 +144,7 @@ const ContactSection = () => {
                 Let&apos;s build something meaningful together.
               </h2>
               <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
-                Open to software engineering collaborations, full-stack product builds, AI tooling discussions, and technical opportunities.
+                Open to software engineering roles, full-stack product builds, AI tooling consulting, and technical collaborations. Share as much context as you like below.
               </p>
             </div>
 
@@ -170,29 +198,50 @@ const ContactSection = () => {
               </div>
             </TiltGlassCard>
 
-            <div className="flex flex-wrap items-center gap-2.5">
-              {[
-                { href: 'https://github.com/harshkr0011', label: 'GitHub', icon: Github },
-                { href: 'https://www.linkedin.com/in/harsh-kumar-1b359b21a/', label: 'LinkedIn', icon: Linkedin },
-                { href: 'https://x.com/Harshkr04_19?t=mJRp9uIuzQINXol5pjV3DA&s=08', label: 'X / Twitter', icon: Twitter },
-                { href: 'https://www.youtube.com/@KnowledgeWallahHarsh', label: 'YouTube', icon: Youtube },
-              ].map((s) => (
-                <a
-                  key={s.label}
-                  href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={s.label}
-                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl glass-pill hover:border-violet-400/45 text-xs text-slate-200 hover:text-white transition-all"
+            <div className="space-y-3">
+              <p className="font-code text-xs uppercase tracking-wider text-muted-foreground">
+                Social &amp; Direct Contact Channels
+              </p>
+              <div className="flex flex-wrap items-center gap-2.5">
+                {[
+                  { href: 'https://www.linkedin.com/in/harsh-kumar-1b359b21a/', label: 'LinkedIn', icon: Linkedin },
+                  { href: 'https://github.com/harshkr0011', label: 'GitHub', icon: Github },
+                  { href: 'https://x.com/Harshkr04_19?t=mJRp9uIuzQINXol5pjV3DA&s=08', label: 'X / Twitter', icon: Twitter },
+                  { href: 'https://www.instagram.com/kaushik0419?igsh=c2t0dXl2OGFqcXBr', label: 'Instagram', icon: Instagram },
+                  { href: 'https://www.facebook.com/share/16gagkwwCt/', label: 'Facebook', icon: Facebook },
+                  { href: 'https://www.youtube.com/@KnowledgeWallahHarsh', label: 'YouTube', icon: Youtube },
+                ].map((s) => (
+                  <a
+                    key={s.label}
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={s.label}
+                    className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl glass-pill hover:border-violet-400/45 text-xs text-slate-200 hover:text-white transition-all"
+                  >
+                    <s.icon className="w-4 h-4" />
+                    {s.label}
+                  </a>
+                ))}
+                <button
+                  type="button"
+                  onClick={copyDiscord}
+                  aria-label="Copy Discord username harshkr0011"
+                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl glass-pill hover:border-indigo-400/50 text-xs text-slate-200 hover:text-white transition-all"
                 >
-                  <s.icon className="w-4 h-4" />
-                  {s.label}
-                </a>
-              ))}
+                  <MessageSquare className="w-4 h-4 text-indigo-300" />
+                  <span>Discord: harshkr0011</span>
+                  {discordCopied ? (
+                    <Check className="w-3.5 h-3.5 text-emerald-400" />
+                  ) : (
+                    <Copy className="w-3.5 h-3.5 opacity-70" />
+                  )}
+                </button>
+              </div>
             </div>
           </motion.div>
 
-          {/* Layered Glass Contact Form Column */}
+          {/* Layered Glass Broad Inquiry Form Column */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -207,6 +256,34 @@ const ContactSection = () => {
             <TiltGlassCard tier="3" tiltStrength={3.5} hoverLift={false} className="rounded-3xl p-6 md:p-8">
               <Form {...form}>
                 <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
+                  {/* Inquiry Type Selector Pills */}
+                  <div className="space-y-2">
+                    <span className="text-xs font-code uppercase tracking-wider text-slate-300 block">
+                      Inquiry Type (Optional)
+                    </span>
+                    <div className="flex flex-wrap gap-2">
+                      {INQUIRY_TYPES.map((type) => {
+                        const active = selectedInquiry === type;
+                        return (
+                          <button
+                            key={type}
+                            type="button"
+                            onClick={() => form.setValue('inquiryType', active ? '' : type)}
+                            className={cn(
+                              'px-3 py-1.5 rounded-xl text-xs font-medium border transition-all',
+                              active
+                                ? 'bg-violet-500/25 border-violet-400/50 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]'
+                                : 'glass-pill text-slate-300 hover:text-white hover:border-white/25'
+                            )}
+                          >
+                            {type}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {/* Primary Contact Details */}
                   <div className="grid sm:grid-cols-2 gap-4">
                     <FormField
                       control={form.control}
@@ -214,11 +291,11 @@ const ContactSection = () => {
                       render={({ field }) => (
                         <FormItem>
                           <FormLabel className="text-xs font-code uppercase tracking-wider text-slate-300">
-                            Name
+                            Name *
                           </FormLabel>
                           <FormControl>
                             <Input
-                              placeholder="Your Name"
+                              placeholder="Your Full Name"
                               className="bg-black/35 border-white/15 focus-visible:ring-violet-500 rounded-xl"
                               {...field}
                             />
@@ -233,7 +310,7 @@ const ContactSection = () => {
                       render={({ field }) => (
                         <FormItem>
                           <FormLabel className="text-xs font-code uppercase tracking-wider text-slate-300">
-                            Email
+                            Email *
                           </FormLabel>
                           <FormControl>
                             <Input
@@ -241,6 +318,102 @@ const ContactSection = () => {
                               className="bg-black/35 border-white/15 focus-visible:ring-violet-500 rounded-xl"
                               {...field}
                             />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                  </div>
+
+                  {/* Organization & Direct Handle */}
+                  <div className="grid sm:grid-cols-2 gap-4">
+                    <FormField
+                      control={form.control}
+                      name="company"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel className="text-xs font-code uppercase tracking-wider text-slate-300">
+                            Company / Organization (Optional)
+                          </FormLabel>
+                          <FormControl>
+                            <Input
+                              placeholder="Company, Startup, or University"
+                              className="bg-black/35 border-white/15 focus-visible:ring-violet-500 rounded-xl"
+                              {...field}
+                            />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    <FormField
+                      control={form.control}
+                      name="contactHandle"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel className="text-xs font-code uppercase tracking-wider text-slate-300">
+                            Phone / WhatsApp / LinkedIn (Optional)
+                          </FormLabel>
+                          <FormControl>
+                            <Input
+                              placeholder="+91 ... or linkedin.com/in/..."
+                              className="bg-black/35 border-white/15 focus-visible:ring-violet-500 rounded-xl"
+                              {...field}
+                            />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                  </div>
+
+                  {/* Timeline & Scope / Budget */}
+                  <div className="grid sm:grid-cols-2 gap-4">
+                    <FormField
+                      control={form.control}
+                      name="timeline"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel className="text-xs font-code uppercase tracking-wider text-slate-300">
+                            Timeline (Optional)
+                          </FormLabel>
+                          <FormControl>
+                            <select
+                              {...field}
+                              className="flex h-10 w-full rounded-xl border border-white/15 bg-[#090B12] px-3 py-2 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500"
+                            >
+                              <option value="">Select timeline...</option>
+                              {TIMELINE_OPTIONS.map((opt) => (
+                                <option key={opt} value={opt}>
+                                  {opt}
+                                </option>
+                              ))}
+                            </select>
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    <FormField
+                      control={form.control}
+                      name="budget"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel className="text-xs font-code uppercase tracking-wider text-slate-300">
+                            Engagement / Budget (Optional)
+                          </FormLabel>
+                          <FormControl>
+                            <select
+                              {...field}
+                              className="flex h-10 w-full rounded-xl border border-white/15 bg-[#090B12] px-3 py-2 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500"
+                            >
+                              <option value="">Select scope or budget...</option>
+                              {BUDGET_OPTIONS.map((opt) => (
+                                <option key={opt} value={opt}>
+                                  {opt}
+                                </option>
+                              ))}
+                            </select>
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -258,7 +431,7 @@ const ContactSection = () => {
                         </FormLabel>
                         <FormControl>
                           <Input
-                            placeholder="Project collaboration, engineering inquiry, or hello"
+                            placeholder="Project collaboration, role details, or quick intro"
                             className="bg-black/35 border-white/15 focus-visible:ring-violet-500 rounded-xl"
                             {...field}
                           />
@@ -273,12 +446,17 @@ const ContactSection = () => {
                     name="message"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel className="text-xs font-code uppercase tracking-wider text-slate-300">
-                          Message
-                        </FormLabel>
+                        <div className="flex items-center justify-between">
+                          <FormLabel className="text-xs font-code uppercase tracking-wider text-slate-300">
+                            Message / Project Brief *
+                          </FormLabel>
+                          <span className="font-code text-[10px] text-muted-foreground">
+                            {messageLength} / 4000
+                          </span>
+                        </div>
                         <FormControl>
                           <Textarea
-                            placeholder="Tell me about what you're building or how we can work together..."
+                            placeholder="Share goals, tech stack, role requirements, or how we can work together..."
                             rows={5}
                             className="bg-black/35 border-white/15 focus-visible:ring-violet-500 rounded-xl"
                             {...field}
@@ -298,12 +476,12 @@ const ContactSection = () => {
                     {isSubmitting ? (
                       <>
                         <Loader2 className="w-4 h-4 animate-spin" />
-                        Sending Message...
+                        Sending Inquiry...
                       </>
                     ) : (
                       <>
                         <Send className="w-4 h-4" />
-                        Send Message
+                        Send Inquiry
                       </>
                     )}
                   </button>

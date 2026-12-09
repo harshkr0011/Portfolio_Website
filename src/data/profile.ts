@@ -207,6 +207,27 @@ export const socialLinks = [
     source: 'Existing portfolio contact.tsx',
     verificationStatus: 'Verified' as VerificationStatus,
   },
+  {
+    name: 'Instagram',
+    handle: '@kaushik0419',
+    url: 'https://www.instagram.com/kaushik0419?igsh=c2t0dXl2OGFqcXBr',
+    source: 'Existing portfolio contact.tsx',
+    verificationStatus: 'Verified' as VerificationStatus,
+  },
+  {
+    name: 'Facebook',
+    handle: 'Harsh Kumar',
+    url: 'https://www.facebook.com/share/16gagkwwCt/',
+    source: 'Existing portfolio contact.tsx',
+    verificationStatus: 'Verified' as VerificationStatus,
+  },
+  {
+    name: 'Discord',
+    handle: 'harshkr0011',
+    url: 'https://discord.com/app',
+    source: 'User Discord profile screenshot',
+    verificationStatus: 'Verified' as VerificationStatus,
+  },
 ];
 
 export const educationList: EducationItem[] = [
