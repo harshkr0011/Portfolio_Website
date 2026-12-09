@@ -36,17 +36,18 @@ const RelatedProjects = ({ currentProjectSlug }: RelatedProjectsProps) => {
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
         {related.map(project => (
           <Card key={project.slug} className="h-full flex flex-col overflow-hidden transition-shadow duration-300 hover:shadow-2xl group">
-            <div className="relative overflow-hidden">
-              <div className="aspect-video relative">
-                <Image 
-                  src={project.image} 
-                  alt={project.title} 
-                  fill 
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  data-ai-hint={project.dataAiHint}
-                />
+            {project.image && (
+              <div className="relative overflow-hidden">
+                <div className="aspect-video relative">
+                  <Image 
+                    src={project.image} 
+                    alt={project.title} 
+                    fill 
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
               </div>
-            </div>
+            )}
             <CardHeader>
               <CardTitle className="pt-4 font-headline">{project.title}</CardTitle>
             </CardHeader>

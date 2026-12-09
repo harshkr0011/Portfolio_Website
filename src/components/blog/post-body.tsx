@@ -28,14 +28,13 @@ const PostBody = ({ content }: { content: string }) => {
           img: ({node, ...props}) => {
              return <Image src={props.src || ""} alt={props.alt || ""} width={1200} height={800} className="rounded-lg shadow-md" data-ai-hint="blog post image" />
           },
-          code({ node, inline, className, children, ...props }) {
+          code({ className, children, ...props }) {
             const match = /language-(\w+)/.exec(className || '');
-            return !inline && match ? (
+            return match ? (
               <SyntaxHighlighter
-                style={vscDarkPlus}
+                style={vscDarkPlus as Record<string, React.CSSProperties>}
                 language={match[1]}
                 PreTag="div"
-                {...props}
               >
                 {String(children).replace(/\n$/, '')}
               </SyntaxHighlighter>

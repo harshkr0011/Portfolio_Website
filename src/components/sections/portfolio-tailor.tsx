@@ -38,7 +38,7 @@ const PortfolioTailorSection = () => {
     try {
       const result = await generateTailoredSummary(values);
       if (result.success) {
-        setGeneratedSummary(result.summary);
+        setGeneratedSummary(result.summary || '');
       } else {
         throw new Error(result.message);
       }

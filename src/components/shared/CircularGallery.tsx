@@ -3,7 +3,7 @@ import { useEffect, useRef } from "react";
 
 function debounce(func: (...args: any[]) => void, wait: number) {
   let timeout: NodeJS.Timeout;
-  return function (...args: any[]) {
+  return function (this: unknown, ...args: any[]) {
     clearTimeout(timeout);
     timeout = setTimeout(() => func.apply(this, args), wait);
   };
@@ -22,7 +22,7 @@ function autoBind(instance: any) {
   });
 }
 
-function createTextTexture(gl: WebGLRenderingContext, text: string, font = "bold 30px monospace", color = "black") {
+function createTextTexture(gl: any, text: string, font = "bold 30px monospace", color = "black") {
   const canvas = document.createElement("canvas");
   const context = canvas.getContext("2d")!;
   context.font = font;

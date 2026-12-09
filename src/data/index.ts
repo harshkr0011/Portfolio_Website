@@ -1,329 +1,57 @@
 import { Code, Bot, Cloud } from 'lucide-react';
+import {
+  educationList,
+  experienceList,
+  certificationsList,
+  projectsList,
+  skillCategories,
+} from './profile';
 
-// --- EDUCATION ---
-export const education = [
-  {
-    institution: 'Lovely Professional University, Jalandhar, Punjab (Bachelor of Technology (B.Tech), Computer Science and Engineering, Graduation)',
-    degree: 'Bachelor of Technology (B.Tech), Computer Science and Engineering',
-    duration: 'Jul 2023 – Aug 2027',
-    grade: 'A',
-    activities: [
-      'Team Leadership',
-      'Hackathons',
-      'Project Collaboration',
-      'Technical Seminars',
-      'Peer Mentoring',
-    ],
-    skills: [
-      'Full Stack Development',
-      'AI Integration',
-      'Cloud Computing',
-      'Agile Methodologies',
-      'Database Design',
-    ],
-    image: '/lpu.webp', // placeholder
-    link: 'https://www.lpu.in/', // University website
-  },
-  {
-    institution: 'Indraprastha Global School, Noida (High School Diploma, PCM with Computer Science, 12th)',
-    degree: 'High School Diploma, PCM with Computer Science',
-    duration: 'May 2021 – Mar 2023',
-    grade: 'A',
-    activities: [
-      'Project Leadership',
-      'Team Building',
-      'Science Fairs',
-      'Football',
-      'Extracurricular Clubs',
-    ],
-    skills: [
-      'New Product Ideation',
-      'Project Management',
-      'MySQL',
-      'Python',
-      'Analytical Thinking',
-    ],
-    image: '/IPGS.webp', // placeholder
-    link: 'https://www.ipgsnoida.com/', // School website
-  },
-  {
-    institution: 'Saraswati Vidya Mandir (8th to 10th – Liberal Arts and Sciences, 10th)',
-    degree: 'Nursery to 10th – Liberal Arts and Sciences',
-    duration: 'Apr 2008 – Mar 2021',
-    grade: 'B+',
-    activities: [
-      'Cricket',
-      'Chess',
-      'Quizzes',
-      'Swimming',
-      'Public Speaking',
-    ],
-    skills: [
-      'Public Speaking',
-      'Creative Writing',
-      'Teamwork',
-      'Time Management',
-    ],
-    image: '/saraswati.webp', // placeholder
-    link: 'https://www.facebook.com/p/%E0%A4%B0%E0%A4%BE%E0%A4%9C%E0%A4%B2%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A5%8D%E0%A4%AE%E0%A5%80-%E0%A4%A7%E0%A4%B0%E0%A4%A3%E0%A5%80%E0%A4%A7%E0%A4%B0-%E0%A4%B8%E0%A4%B0%E0%A4%B8%E0%A5%8D%E0%A4%B5%E0%A4%A4%E0%A5%80-%E0%A4%B6%E0%A4%BF%E0%A4%B6%E0%A5%81%E0%A4%B5%E0%A4%BF%E0%A4%A6%E0%A5%8D%E0%A4%AF%E0%A4%BE-%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0-%E0%A4%AA%E0%A4%82%E0%A4%9A%E0%A4%97%E0%A4%9B%E0%A4%BF%E0%A4%AF%E0%A4%BE-100054204833693/', // Add actual school website when available
-  },
-];
+export * from './profile';
 
-// --- SKILLS ---
-export const skills = [
-  { name: 'C', icon: 'c' },
-  { name: 'C++', icon: 'cpp' },
-  { name: 'Java', icon: 'java' },
-  { name: 'Python', icon: 'python' },
-  { name: 'JavaScript', icon: 'javascript' },
-  { name: 'PHP', icon: 'php' },
-  { name: 'SQL', icon: 'mysql' },
-  { name: 'HTML', icon: 'html5' },
-  { name: 'CSS', icon: 'css3' },
-  { name: 'Tailwind CSS', icon: 'tailwindcss' },
-  { name: 'jQuery', icon: 'jquery' },
-  { name: 'React', icon: 'react' },
-  { name: 'Node.js', icon: 'nodejs' },
-  { name: 'Express.js', icon: 'express' },
-  { name: 'MongoDB', icon: 'mongodb' },
-  { name: 'SDA (DSA)', icon: '' },
-  { name: 'GitHub', icon: 'github' },
-  { name: 'MySQL', icon: 'mysql' },
-  { name: 'UI/UX', icon: '' }
-];
+// --- COMPATIBILITY ADAPTERS FOR EXISTING ROUTES ---
+export const education = educationList.map((e) => ({
+  institution: e.institution,
+  degree: e.degree,
+  duration: e.duration,
+  grade: e.grade,
+  activities: e.activities,
+  skills: e.skills,
+  image: e.image,
+  link: e.link,
+  description: e.description,
+}));
 
-// --- CERTIFICATIONS ---
-export const certifications = [
-  {
-    name: "From Relational Model (SQL) to MongoDB's Document Model",
-    issuer: 'MongoDB',
-    issued: '6/28/2025',
-    expiration: 'This credential does not expire',
-    credentialId: '2d12fbd2-9a2c-48cb-b5a4-39c1ba0ad1f6',
-    description: 'This digital credential validates your knowledge of see more...',
-    skills: [
-      'CRUD Operations',
-      'Aggregation',
-      'Indexing',
-      'And many more'
-    ],
-    image: '/MongoDB.png', // placeholder
-    link: 'https://www.credly.com/users/harsh-kumar.c66093ec/edit#credly',
-  },
-  {
-    name: 'Hardware and Operating System Essentials',
-    issuer: 'Coursera',
-    issued: 'Aug 2024',
-    credentialId: '738c4578-58a5-454b-8936-f07ec6ce801f',
-    skills: ['Operating Systems', 'Computer Hardware'],
-    image: '/Hardware.png', // placeholder
-    link: 'https://www.credly.com/badges/738c4578-58a5-454b-8936-f07ec6ce801f/linked_in_profile', // Coursera platform
-  },
-  {
-    name: 'Responsive Web Design',
-    issuer: 'freeCodeCamp',
-    issued: 'Nov 2023',
-    skills: ['HTML5', 'CSS', 'Responsive Layouts'],
-    image: '/Free.png', // placeholder
-    link: 'https://www.freecodecamp.org/certification/Harsh_kumar0011/responsive-web-design', // freeCodeCamp platform
-  },
-  {
-    name: 'Product Management Job Simulation',
-    issuer: 'Electronic Arts (via Forage)',
-    issued: 'Oct 2023',
-    credentialId: 'CFC7aH2ALc3uBFa2g',
-    skills: ['Product Thinking', 'Agile', 'Digital Art'],
-    image: '/DigitalArt.png', // placeholder
-    link: 'https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/Electronic%20Arts/5genWYpfo5b57G7yv_Electronic%20Arts_6TsgkFY6qaZteNibJ_1698392334465_completion_certificate.pdf', // Forage platform
-  },
-  {
-    name: 'Fundamentals of Digital Marketing',
-    issuer: 'Google',
-    issued: 'Oct 2023',
-    credentialId: '220053626',
-    description: 'Passionate digital marketer with a strong foundation in the field, having successfully completed the prestigious Digital Marketing course offered by Google. Equipped with up-to-date knowledge and hands-on experience in the ever-evolving world of online marketing. Eager to apply my skills to drive results and make a meaningful impact in the digital landscape. Let\'s connect and explore how we can collaborate to achieve your marketing goals!',
-    skills: ['SEO', 'Digital Marketing', 'Online Marketing'],
-    image: '/DigitalMarketing.png', // placeholder
-    link: 'https://skillshop.exceedlms.com/student/award/ZPwmsVcMixAb399AA3U7F4rn', // Google Digital Garage
-  },
+export const skills = skillCategories.flatMap((cat) =>
+  cat.skills.map((s) => ({ name: s.name, icon: s.icon, category: cat.label }))
+);
 
-];
+export const certifications = certificationsList.map((c) => ({
+  id: c.id,
+  name: c.name,
+  issuer: c.issuer,
+  issued: c.issued,
+  expiration: c.expiration,
+  credentialId: c.credentialId,
+  description: c.description,
+  skills: c.skills,
+  image: c.image || '',
+  link: c.link || '',
+  category: c.category,
+  verificationStatus: c.verificationStatus,
+}));
 
-// --- EXPERIENCE ---
-export const experience = [
-  {
-    year: 'Aug 2024 – Present',
-    title: 'Vice President',
-    company: 'Pioneers',
-    location: 'Jalandhar, Punjab, India · On-site',
-    description: 'The "Pioneers" club at Lovely Professional University (LPU) fosters creativity and leadership through non-technical activities like singing, dancing, sports, poetry, and podcasting. Located on the LPU campus, the club encourages members to explore new areas and lead innovative initiatives, embodying a spirit of adventure and exploration.',
-  },
-  {
-    year: 'Aug 2025 – Present',
-    title: 'Campus Partner',
-    company: 'Perplexity',
-    location: 'Remote',
-    description: 'Selected as a 2025 Perplexity Campus Partner at Lovely Professional University, promoting the Comet browser and Perplexity AI through student communities, events, and peer engagement while building leadership and community-driven skills.',
-  },
-  {
-    year: 'Sep 2025 – Oct 2025',
-    title: 'Web Development Intern',
-    company: 'EazyByts.com',
-    location: 'India · Remote',
-    description: 'Working on Full Stack Web Development projects. Building and maintaining responsive, scalable web applications. Gaining hands-on experience with both frontend and backend technologies.',
-  },
-  {
-    year: 'Oct 2025 – Present',
-    title: 'Ai+ Insider',
-    company: 'Nxtquantum Shift Technologies',
-    location: 'Gurugram, Haryana, India · Remote',
-    description: 'Selected for the 6-month Ai+ Insiders Program to explore and test the Ai+ Smartphone powered by NxtQuantum OS. Contributing to product insights, user experience, and innovation within the Ai+ ecosystem.',
-  },
-];
+export const experience = experienceList.map((ex) => ({
+  year: ex.year,
+  title: ex.title,
+  company: ex.company,
+  location: ex.location,
+  description: ex.description,
+  responsibilities: ex.responsibilities,
+  achievements: ex.achievements,
+}));
 
-// --- PROJECTS ---
-export const projects = [
-  {
-    slug: 'cultural-etiquette-guide',
-    title: 'Cultural Etiquette Guide',
-    description: 'The Cultural Etiquette Guide is a web tool that provides travelers with cultural etiquette insights for any city. It offers short or detailed guides powered by AI.',
-    tags: ['AI', 'Google Maps', 'React', 'CSS'],
-    image: '/6.png',
-    liveUrl: 'https://cultural-etiquette-guide.vercel.app/',
-    repoUrl: 'https://github.com/harshkr0011/Cultural-Etiquette-Guide',
-    date: '2025-04-08',
-    details: {
-      longDescription: 'The Cultural Etiquette Guide is a web tool that provides travelers with cultural etiquette insights for any city. It offers short or detailed guides powered by AI, alongside an interactive Google Maps display of cultural landmarks. With a sleek, responsive design and dark mode support, it’s perfect for explorers preparing for their next adventure.',
-      challenge: '',
-      solution: '',
-      features: [
-        'AI-generated etiquette summaries (short/detailed)',
-        'Google Maps integration',
-        'Dark mode support',
-        'Responsive design',
-        'Ripple animation on buttons'
-      ],
-      images: ['/6.png'],
-      testimonials: []
-    }
-  },
-  {
-    slug: 'feather-note',
-    title: 'FeatherNote (Group-4-Online-Note-Taking-App)',
-    description: 'FeatherNote is a sleek note-taking app built with Next.js, React & MongoDB. It offers rich text editing, tagging, powerful search, calendar view, PDF export, dark/light mode, and secure password-protected notes.',
-    tags: ['Next.js', 'React', 'MongoDB', 'TypeScript'],
-    image: '/5.png',
-    liveUrl: 'https://group-4-online-note-taking-app.vercel.app/',
-    repoUrl: 'https://github.com/harshkr0011/Group-4-Online-Note-Taking-App',
-    date: '2025-07-19',
-    details: {
-      longDescription: 'FeatherNote is a sleek note-taking app built with Next.js, React & MongoDB. It offers rich text editing, tagging, powerful search, calendar view, PDF export, dark/light mode, and secure password-protected notes—all synced across devices for seamless productivity.',
-      challenge: '',
-      solution: '',
-      features: [
-        'Rich text editing',
-        'Tagging & search',
-        'Calendar view',
-        'PDF export',
-        'Dark/light mode'
-      ],
-      images: ['/5.png'],
-      testimonials: []
-    }
-  },
-  {
-    slug: 'innovationwebsite',
-    title: 'Innovationwebsite',
-    description: 'A comprehensive full-stack platform designed to assist startup founders from ideation to launch. Powered by Google Gemini AI, this application bridges the gap between idea validation, team building, and market entry.',
-    tags: ['Full-Stack', 'Google Gemini AI', 'JavaScript'],
-    image: '/1.png',
-    liveUrl: 'https://innovationwebsite-wyqg.vercel.app/',
-    repoUrl: 'https://github.com/harshkr0011/Innovationwebsite',
-    date: '2025-12-27',
-    details: {
-      longDescription: 'A comprehensive full-stack platform designed to assist startup founders from ideation to launch. Powered by Google Gemini AI, this application bridges the gap between idea validation, team building, and market entry.',
-      challenge: '',
-      solution: '',
-      features: [
-        'Idea validation',
-        'Team building',
-        'Market entry assistance',
-        'Google Gemini AI integration'
-      ],
-      images: ['/1.png'],
-      testimonials: []
-    }
-  },
-  {
-    slug: 'eventflow',
-    title: 'EventFlow',
-    description: 'EventFlow is an AI-powered event management platform built with Next.js, Firebase & Google Genkit.',
-    tags: ['Next.js', 'Firebase', 'Google Genkit', 'TypeScript'],
-    image: '/3.png',
-    liveUrl: 'https://cosmic-syrniki-bbf916.netlify.app/landing',
-    repoUrl: 'https://github.com/harshkr0011/EventFlow',
-    date: '2025-09-29',
-    details: {
-      longDescription: 'EventFlow is an AI-powered event management platform built with Next.js, Firebase & Google Genkit. It offers secure login, event discovery, AI recommendations, chatbot support, sentiment analysis, booking & payments, real-time comments, and a responsive mobile-first design.',
-      challenge: '',
-      solution: '',
-      features: [
-        'Event discovery',
-        'AI recommendations',
-        'Chatbot support',
-        'Booking & payments'
-      ],
-      images: ['/3.png'],
-      testimonials: []
-    }
-  },
-  {
-    slug: 'meinvest',
-    title: 'MeInvest',
-    description: 'A modern Next.js app for real-time market data and analysis. Features AI-powered tools, dashboards, charts, portfolio management, and financial news.',
-    tags: ['Next.js', 'React', 'Firebase', 'Genkit AI', 'Tailwind CSS'],
-    image: '/4.png',
-    liveUrl: 'https://me-invest.vercel.app/',
-    repoUrl: 'https://github.com/harshkr0011/MeInvest',
-    date: '2025-09-19',
-    details: {
-      longDescription: 'A modern Next.js app for real-time market data and analysis. Features AI-powered tools, dashboards, charts, portfolio management, and financial news. Built with React, Tailwind CSS, Radix UI, Genkit AI, and Firebase for a seamless, interactive investment experience.',
-      challenge: '',
-      solution: '',
-      features: [
-        'Real-time market data',
-        'AI-powered tools',
-        'Portfolio management',
-        'Financial news'
-      ],
-      images: ['/4.png'],
-      testimonials: []
-    }
-  },
-  {
-    slug: 'interviewace',
-    title: 'Interviewace (AIStackMaster)',
-    description: 'AIStackMaster is a modern, AI-powered web application designed to help you practice for technical interviews, with a focus on Java programming.',
-    tags: ['AI', 'Interview Practice', 'TypeScript', 'Web App'],
-    image: '/2.png',
-    liveUrl: 'https://interviewace-three.vercel.app/',
-    repoUrl: 'https://github.com/harshkr0011/Interviewace',
-    date: '2025-10-12',
-    details: {
-      longDescription: 'AIStackMaster is a modern, AI-powered web application designed to help you practice for technical interviews. It provides a conversational interface where you can answer questions, get personalized feedback, and simulate real interview scenarios, with a special focus on Java programming.',
-      challenge: '',
-      solution: '',
-      features: [
-        'Conversational interface',
-        'Personalized feedback',
-        'Interview simulation',
-        'Java programming focus'
-      ],
-      images: ['/2.png'],
-      testimonials: []
-    }
-  }
-];
+export const projects = projectsList;
 
 // --- SERVICES ---
 export const services = [

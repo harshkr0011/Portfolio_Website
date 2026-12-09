@@ -1,14 +1,14 @@
 import React from 'react';
 import Image from 'next/image';
+import { cn } from '@/lib/utils';
 
 const Logo = ({ className }: { className?: string }) => (
   <Image
     src="/Favicon.jpg"
-    alt="Logo"
-    width={50}
-    height={50}
-    className={className}
-    style={{ borderRadius: 8 }} // Optional: to match the previous rounded corners
+    alt="Harsh Kumar monogram"
+    width={40}
+    height={40}
+    className={cn('rounded-lg object-cover', className)}
     priority
   />
 );

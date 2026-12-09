@@ -2,14 +2,14 @@ import Header from '@/components/shared/header';
 import Footer from '@/components/shared/footer';
 import HeroSection from '@/components/sections/hero';
 import AboutSection from '@/components/sections/about';
-import ServicesSection from '@/components/sections/services';
 import ProjectsSection from '@/components/sections/projects';
-import BlogPreviewSection from '@/components/sections/blog-preview';
-import MissionVisionSection from '@/components/sections/mission-vision';
-import ContactSection from '@/components/sections/contact';
-
-import Education from '@/components/sections/education';
+import ExperienceSection from '@/components/sections/experience';
+import AccentureMilestoneSection from '@/components/sections/accenture-milestone';
 import Certifications from '@/components/sections/certifications';
+import AchievementsSection from '@/components/sections/achievements';
+import Education from '@/components/sections/education';
+import ActivitySection from '@/components/sections/activity-section';
+import ContactSection from '@/components/sections/contact';
 
 export default function Home() {
   return (
@@ -18,12 +18,13 @@ export default function Home() {
       <main className="flex-1">
         <HeroSection />
         <AboutSection />
-        <Education />
-        <Certifications />
         <ProjectsSection />
-        <ServicesSection />
-        <BlogPreviewSection />
-        <MissionVisionSection />
+        <ExperienceSection />
+        <AccentureMilestoneSection />
+        <Certifications />
+        <AchievementsSection />
+        <Education />
+        <ActivitySection />
         <ContactSection />
       </main>
       <Footer />
