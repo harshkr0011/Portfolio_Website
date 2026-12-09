@@ -131,19 +131,6 @@ export const contactFormSchema = z.object({
 
 export type ContactFormPayload = z.infer<typeof contactFormSchema>;
 
-export const tailorInputSchema = z.object({
-  jobDescription: z
-    .string()
-    .trim()
-    .min(50, 'Job description must be at least 50 characters.')
-    .max(6000, 'Job description must be at most 6000 characters.'),
-  projectExperience: z
-    .string()
-    .trim()
-    .min(50, 'Project experience must be at least 50 characters.')
-    .max(6000, 'Project experience must be at most 6000 characters.'),
-});
-
 export const ALLOWED_IMAGE_HOSTS = new Set([
   'images.credly.com',
   'media.licdn.com',

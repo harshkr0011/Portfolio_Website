@@ -1,76 +1,8 @@
-import { Code, Bot, Cloud } from 'lucide-react';
-import {
-  educationList,
-  experienceList,
-  certificationsList,
-  projectsList,
-  skillCategories,
-} from './profile';
+import { projectsList } from './profile';
 
 export * from './profile';
 
-// --- COMPATIBILITY ADAPTERS FOR EXISTING ROUTES ---
-export const education = educationList.map((e) => ({
-  institution: e.institution,
-  degree: e.degree,
-  duration: e.duration,
-  grade: e.grade,
-  activities: e.activities,
-  skills: e.skills,
-  image: e.image,
-  link: e.link,
-  description: e.description,
-}));
-
-export const skills = skillCategories.flatMap((cat) =>
-  cat.skills.map((s) => ({ name: s.name, icon: s.icon, category: cat.label }))
-);
-
-export const certifications = certificationsList.map((c) => ({
-  id: c.id,
-  name: c.name,
-  issuer: c.issuer,
-  issued: c.issued,
-  expiration: c.expiration,
-  credentialId: c.credentialId,
-  description: c.description,
-  skills: c.skills,
-  image: c.image || '',
-  link: c.link || '',
-  category: c.category,
-  verificationStatus: c.verificationStatus,
-}));
-
-export const experience = experienceList.map((ex) => ({
-  year: ex.year,
-  title: ex.title,
-  company: ex.company,
-  location: ex.location,
-  description: ex.description,
-  responsibilities: ex.responsibilities,
-  achievements: ex.achievements,
-}));
-
 export const projects = projectsList;
-
-// --- SERVICES ---
-export const services = [
-  {
-    title: 'Full Stack Development',
-    description: 'Building scalable and performant web applications with the MERN stack (MongoDB, Express.js, React, Node.js). From single-page applications to complex enterprise solutions.',
-    icon: Code,
-  },
-  {
-    title: 'AI Integration',
-    description: 'Integrating cutting-edge AI features into your applications. Leveraging models for personalized user experiences, content generation, and intelligent automation.',
-    icon: Bot,
-  },
-  {
-    title: 'Cloud & DevOps',
-    description: 'Deploying and managing applications on cloud platforms like Vercel, Netlify, and Firebase. Setting up CI/CD pipelines for automated, reliable deployments.',
-    icon: Cloud,
-  },
-];
 
 // --- BLOG POSTS ---
 export const blogPosts = [

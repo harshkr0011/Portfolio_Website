@@ -10,7 +10,6 @@ import {
   safeJsonLd,
   sanitizePromptText,
   sanitizeReferrer,
-  tailorInputSchema,
 } from '../src/lib/security.ts';
 
 test('SEC-01: contactFormSchema rejects invalid, empty, and oversized inputs', () => {
@@ -88,22 +87,9 @@ test('SEC-04: sanitizeReferrer strips paths, queries, control chars, and non-HTT
   assert.equal(sanitizeReferrer('https://' + 'a'.repeat(150) + '.example.com/path'), 'a'.repeat(120));
 });
 
-test('SEC-05: tailorInputSchema enforces min and max bounds and sanitizePromptText strips control chars', () => {
-  assert.equal(
-    tailorInputSchema.safeParse({
-      jobDescription: 'too short',
-      projectExperience: 'too short',
-    }).success,
-    false
-  );
-  assert.equal(
-    tailorInputSchema.safeParse({
-      jobDescription: 'x'.repeat(6001),
-      projectExperience: 'y'.repeat(100),
-    }).success,
-    false
-  );
-  assert.equal(sanitizePromptText('abc\u0000\u0007def', 100), 'abcdef');
+test('SEC-05: sanitizePromptText strips control chars and caps length', () => {
+  assert.equal(sanitizePromptText('  abc\u0000\u0007def  ', 100), 'abcdef');
+  assert.equal(sanitizePromptText('x'.repeat(200), 120).length, 120);
 });
 
 test('SEC-06: checkRateLimit enforces sliding-window quota and resets after window', () => {

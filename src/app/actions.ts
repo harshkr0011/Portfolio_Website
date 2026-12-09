@@ -2,15 +2,12 @@
 
 import { headers } from 'next/headers';
 import { generatePersonalizedWelcome } from '@/ai/flows/personalized-welcome';
-import { tailorExperience, type TailorExperienceInput } from '@/ai/flows/tailor-experience';
 import { Resend } from 'resend';
 import {
   checkRateLimit,
   contactFormSchema,
   escapeHtml,
-  sanitizePromptText,
   sanitizeReferrer,
-  tailorInputSchema,
   type ContactFormPayload,
 } from '@/lib/security';
 
@@ -46,44 +43,6 @@ export async function getWelcomeMessage(referrer: string | null) {
   } catch (error) {
     console.error('AI welcome message generation failed:', error);
     return { message: defaultGreeting };
-  }
-}
-
-// --- PORTFOLIO TAILOR ACTION ---
-export async function generateTailoredSummary(input: TailorExperienceInput) {
-  const parsed = tailorInputSchema.safeParse(input);
-  if (!parsed.success) {
-    return {
-      success: false,
-      message: parsed.error.issues[0]?.message || 'Invalid input lengths provided.',
-    };
-  }
-
-  if (!process.env.GOOGLE_GENAI_API_KEY && !process.env.GEMINI_API_KEY && !process.env.GOOGLE_AI_API_KEY) {
-    return {
-      success: false,
-      message: 'AI summary generation is not configured in this environment.',
-    };
-  }
-
-  const rateKey = await getClientRateKey('tailor');
-  const rate = checkRateLimit(rateKey, 5, 60_000);
-  if (!rate.allowed) {
-    return {
-      success: false,
-      message: 'Too many summary requests. Please wait a minute and try again.',
-    };
-  }
-
-  try {
-    const response = await tailorExperience({
-      jobDescription: sanitizePromptText(parsed.data.jobDescription, 6000),
-      projectExperience: sanitizePromptText(parsed.data.projectExperience, 6000),
-    });
-    return { success: true, summary: response.summary };
-  } catch (error) {
-    console.error('AI summary generation failed:', error);
-    return { success: false, message: 'Failed to generate summary. Please try again.' };
   }
 }
 

@@ -1,256 +1,159 @@
-- Personal Portfolio Website
+# Harsh Kumar — 3D Glassmorphism Portfolio
 
-A modern, interactive portfolio website built with Next.js, featuring AI-powered personalization, stunning 3D graphics, and a comprehensive showcase of skills, projects, and experience.
+Personal developer portfolio for **Harsh Kumar** ([harshkr0011.in](https://harshkr0011.in)), built with **Next.js 15 App Router**, **React 18**, **TypeScript**, **Tailwind CSS**, and **Framer Motion**. Features a multi-tier 3D Glassmorphism design system, physical stacked-card layers, interactive desktop cursor lighting, a 3D experience timeline, verified project case studies, credentials gallery, engineering blog, and a Resend-powered inquiry form.
 
-![Portfolio Preview](https://github.com/harshkr0011/Portfolio_Website/blob/master/Screenshot%202025-10-13%20110005.png)
+---
 
-## ✨ Features
+## Key Features
 
-### 🎨 **Visual Excellence**
-- **Animated Hero Section** with glassmorphism effects and 3D background
-- **Interactive 3D Graphics** powered by Three.js
-- **Smooth Animations** using Framer Motion
-- **Parallax Scrolling** effects for enhanced user experience
-- **Responsive Design** optimized for all devices
+### Visual & 3D Glassmorphism Experience
+- **Multi-Tier Glassmorphism Design System:** Layered translucent surfaces (`glass-tier-1`, `glass-tier-2`, `glass-tier-3`, `glass-floating`, `glass-accent`) with depth-calibrated `backdrop-filter`, specular rim highlights, and ambient shadows.
+- **Lightweight 3D Architectural Environment:** GPU-friendly CSS 3D perspective grid, subtle film grain, scroll-linked parallax glass shards, and CSS-variable pointer lighting (`src/components/3d/ambient-3d-background.tsx`).
+- **Reusable Stacked 3D Card System:** `StackedCards` and `TiltGlassCard` supporting cursor-tracking `rotateX`/`rotateY` perspective tilt, physical stacked backing plates, hover elevation, localized radial glare, and an interactive **3D Stack Grid / Interactive Deck** switcher.
+- **Desktop Interactive Cursor:** Precision center dot, spring-interpolated outer glass ring, subtle magnetic button attraction, and contextual project/certificate inspection labels (`src/components/shared/interactive-cursor.tsx`)—disabled cleanly on touch devices and `prefers-reduced-motion`.
+- **Floating Frosted Navigation & Smooth Scroll:** Active section tracking pill via Framer Motion `layoutId`, Lenis smooth scrolling, and responsive mobile drawer.
 
-### 🤖 **AI-Powered Features**
-- **AI Welcome Messages** - Personalized greetings based on visitor context
-- **Smart Content Tailoring** - Dynamic content adaptation
-- **Intelligent User Experience** - Context-aware interactions
+### Portfolio Sections & Routes
+- **Hero (`#home`):** Cinematic introduction, floating glass portrait composition with tech badges, telemetry counters (`GitHub`, `LeetCode`, `Credly`), and an optional Gemini-powered `AIWelcome` greeting.
+- **About & Technical Stack (`#about`, `#skills`):** Profile overview and categorized interactive stack matrix (`Frontend Engineering`, `Backend & APIs`, `Databases & Cloud`, `AI, Languages & Tooling`).
+- **Projects (`#projects` & `/projects/[slug]`):** Flagship 3D case studies (`PharmaCare`, `Innovation Platform`, `AutoQA Agent`), category-filtered catalog, interactive architecture modal, and dedicated SSG project pages.
+- **Experience & Accenture Milestone (`#experience`, `#accenture`):** Scroll-driven 3D vertical timeline with floating organization nodes and a dedicated Accenture campus selection milestone showcase.
+- **Certifications & Achievements (`#certifications`, `#achievements`):** Filterable 3D certificate gallery with lightbox viewer, expandable 18 verified MongoDB Credly skill badges drawer, and community impact highlights.
+- **Education & Engineering Activity (`#education`, `#activity`):** Academic milestones and GitHub/LeetCode breakdown metrics.
+- **Blog (`/blog` & `/blog/[slug]`):** Markdown engineering articles with Prism syntax highlighting and dynamic table of contents.
+- **Get In Touch (`#contact`):** Broad inquiry form (Name, Email, Inquiry Type, Company/Organization, Phone/WhatsApp/LinkedIn, Timeline, Engagement/Budget, Subject, Message) backed by Zod validation, rate limiting, and Resend email delivery, alongside direct social channels (LinkedIn, GitHub, X/Twitter, Instagram, Facebook, YouTube, and Discord `harshkr0011`).
 
-### 📱 **Core Functionality**
-- **Project Showcase** - Interactive grid with filtering and detailed project pages
-- **Animated Timeline** - Professional experience and skills visualization
-- **Services Section** - Animated, expandable service cards
-- **Blog Integration** - Markdown support with syntax highlighting and dynamic TOCs
-- **Contact Form** - Serverless form with email integration
-- **Photo Gallery** - Interactive image showcase
-- **Certifications Display** - Professional credentials showcase
+### Security Hardening
+- Configured HTTP security headers (`Content-Security-Policy`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`, `Strict-Transport-Security`) and `poweredByHeader: false` in `next.config.ts`.
+- Centralized Server Action validation, HTML/JSON-LD escaping, referrer sanitization, and sliding-window rate limiting in `src/lib/security.ts`.
+- Documented security assessment, test cases, and remediation logs in `SECURITY_AUDIT_REPORT.md`, `VULNERABILITY_REGISTER.md`, `SECURITY_TEST_CASES.md`, `REMEDIATION_LOG.md`, and `TEST_EXECUTION_REPORT.md`.
 
-### 🎯 **User Experience**
-- **Smooth Scrolling** with Lenis
-- **Custom Cursor Effects** for enhanced interactivity
-- **Loading Animations** and transitions
-- **Accessibility Features** with ARIA labels and keyboard navigation
+---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
-### **Frontend Framework**
-- **Next.js 15** - React framework with App Router
-- **React 18** - UI library
-- **TypeScript** - Type safety and better development experience
+- **Framework & Language:** Next.js `15.5.29` (App Router), React `18`, TypeScript `5`
+- **Styling & Motion:** Tailwind CSS `3.4`, Framer Motion `11`, Lenis, Lucide React, Radix UI (`Dialog`, `Sheet`, `Toast`, `Label`, `Slot`)
+- **Forms & Validation:** React Hook Form, Zod
+- **Email & AI:** Resend (`RESEND_API_KEY`), Google Genkit (`@genkit-ai/googleai`, optional `GOOGLE_GENAI_API_KEY`)
+- **Blog Rendering:** `react-markdown`, `remark-gfm`, `react-syntax-highlighter`
 
-### **Styling & UI**
-- **Tailwind CSS** - Utility-first CSS framework
-- **Radix UI** - Accessible component primitives
-- **Framer Motion** - Animation library
-- **Lucide React** - Beautiful icons
+---
 
-### **3D Graphics & Effects**
-- **Three.js** - 3D graphics library
-- **OGL** - WebGL library for custom effects
-- **Cursor Effects** - Custom cursor animations
-
-### **AI Integration**
-- **Genkit** - AI development framework
-- **Google AI** - AI model integration
-
-### **Content & Forms**
-- **React Markdown** - Markdown rendering
-- **React Hook Form** - Form handling
-- **Zod** - Schema validation
-- **Resend** - Email service
-
-### **Development Tools**
-- **ESLint** - Code linting
-- **PostCSS** - CSS processing
-- **Turbopack** - Fast bundler
-
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
-- Node.js 18+ 
-- npm or yarn package manager
+- Node.js `20+` (tested on `v24.18.0`)
+- npm
 
-### Installation
+### Installation & Local Development
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/yourusername/portfolio-website.git
-   cd portfolio-website
+   git clone https://github.com/harshkr0011/Portfolio_Website.git
+   cd Portfolio_Website
    ```
 
 2. **Install dependencies**
    ```bash
    npm install
-   # or
-   yarn install
    ```
 
-3. **Set up environment variables**
-   ```bash
-   cp .env.example .env.local
-   ```
-   
-   Add your configuration:
+3. **Configure environment variables**
+   Copy `.env.example` to `.env.local` and fill in your credentials:
    ```env
-   # Email Service (Resend)
+   # Resend API key for the Get In Touch form
    RESEND_API_KEY=your_resend_api_key
-   
-   # AI Services (Google AI)
-   GOOGLE_AI_API_KEY=your_google_ai_key
-   
-   # Contact Form
-   CONTACT_EMAIL=your_email@example.com
+
+   # Destination email for incoming inquiries
+   CONTACT_EMAIL=harshkr0011@gmail.com
+
+   # Optional: Custom verified Resend sender (defaults to onboarding@resend.dev)
+   CONTACT_FROM_EMAIL=
+
+   # Optional: Google Gemini API key for AIWelcome personalization
+   GOOGLE_GENAI_API_KEY=
    ```
 
-4. **Run the development server**
+4. **Start the development server**
    ```bash
    npm run dev
-   # or
-   yarn dev
    ```
-
-5. **Open your browser**
-   Navigate to [http://localhost:9003](http://localhost:9003)
-
-## 📁 Project Structure
-
-```
-Portfolio_Website/
-├── src/
-│   ├── app/                    # Next.js App Router pages
-│   │   ├── blog/              # Blog pages
-│   │   ├── projects/          # Project pages
-│   │   └── layout.tsx         # Root layout
-│   ├── components/            # React components
-│   │   ├── 3d/               # Three.js components
-│   │   ├── sections/         # Page sections
-│   │   ├── shared/           # Reusable components
-│   │   └── ui/               # UI components
-│   ├── data/                 # Static data and content
-│   ├── hooks/                # Custom React hooks
-│   ├── lib/                  # Utility functions
-│   └── ai/                   # AI integration
-├── public/                   # Static assets
-├── docs/                     # Documentation
-└── package.json             # Dependencies and scripts
-```
-
-## 🎨 Customization
-
-### **Content Management**
-All content is managed in `src/data/index.ts`:
-- **Education** - Academic background
-- **Skills** - Technical skills with icons
-- **Certifications** - Professional credentials
-- **Experience** - Work history
-- **Projects** - Portfolio projects
-- **Services** - Offered services
-- **Blog Posts** - Blog content
-
-### **Styling**
-- **Colors**: Customize in `tailwind.config.ts`
-- **Fonts**: Configure in `app/globals.css`
-- **Components**: Modify in `src/components/ui/`
-
-### **AI Features**
-Configure AI flows in `src/ai/flows/`:
-- `personalized-welcome.ts` - Welcome message generation
-- `tailor-experience.ts` - Content personalization
-
-## 📝 Available Scripts
-
-```bash
-# Development
-npm run dev              # Start development server
-npm run genkit:dev       # Start AI development server
-npm run genkit:watch     # Watch AI files for changes
-
-# Production
-npm run build            # Build for production
-npm run start            # Start production server
-
-# Code Quality
-npm run lint             # Run ESLint
-npm run typecheck        # Run TypeScript checks
-```
-
-## 🌟 Key Features Explained
-
-### **AI Welcome System**
-The portfolio uses AI to generate personalized welcome messages based on:
-- Referrer information
-- User agent data
-- Time of day
-- Geographic location
-
-### **3D Background**
-Interactive 3D background using Three.js with:
-- Particle systems
-- Dynamic lighting
-- Responsive canvas sizing
-- Performance optimization
-
-### **Project Showcase**
-- Filterable project grid
-- Detailed project pages
-- Image galleries
-- Live demo links
-- GitHub repository links
-
-### **Blog System**
-- Markdown support
-- Syntax highlighting
-- Dynamic table of contents
-- Responsive design
-- SEO optimization
-
-## 🚀 Deployment
-
-### **Vercel (Recommended)**
-1. Connect your GitHub repository to Vercel
-2. Configure environment variables
-3. Deploy automatically on push
-
-### **Netlify**
-1. Build command: `npm run build`
-2. Publish directory: `out`
-3. Configure environment variables
-
-### **Other Platforms**
-The app is compatible with any platform that supports Next.js static export.
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 👨‍💻 About the Developer
-
-**Harsh Kumar** - Full Stack Developer & AI Enthusiast
-
-- **Education**: B.Tech in Computer Science from Lovely Professional University
-- **Skills**: MERN Stack, AI Integration, Cloud Computing
-- **Certifications**: MongoDB, Google Digital Marketing, freeCodeCamp
-- **Experience**: Vice President at Pioneers Club, LPU
-
-## 📞 Contact
-
-- **Email**: [Harshkr0011@gmail.com]
-- **LinkedIn**: [https://www.linkedin.com/in/harsh-kumar-1b359b21a/]
-- **GitHub**: [https://github.com/harshkr0011]
-- **Portfolio**: [https://portfolio-website-plum-six-99.vercel.app/]
+   Open [http://localhost:9003](http://localhost:9003) in your browser.
 
 ---
 
-⭐ **Star this repository if you found it helpful!**
+## Available Scripts
 
-Made with ❤️ using Next.js, Three.js, and AI
+```bash
+npm run dev            # Start Next.js dev server with Turbopack on port 9003
+npm run build          # Create production build
+npm run start          # Start production server
+npm run typecheck      # Run TypeScript type checks (tsc --noEmit)
+npm run test:security  # Run targeted security unit tests (node --test)
+npm run genkit:dev     # Start Genkit developer UI for AI flows
+```
+
+You can also run the live HTTP header & headless Chrome functional regression suite after building:
+```bash
+npm run build && node tests/regression-live.mjs
+```
+
+---
+
+## Project Structure
+
+```text
+Portfolio_Website/
+├── public/
+│   ├── assets/                 # Profile, project, certificate, and organization assets
+│   ├── Favicon.jpg / .ico      # Site icons
+│   └── HK_Resume.pdf           # Resume PDF
+├── src/
+│   ├── ai/                     # Genkit AI setup & personalized-welcome flow
+│   ├── app/
+│   │   ├── actions.ts          # Hardened Server Actions (welcome & contact email)
+│   │   ├── blog/               # Engineering blog listing & [slug] pages
+│   │   ├── projects/[slug]/    # Dynamic project case study pages
+│   │   ├── globals.css         # Multi-tier 3D glassmorphism design tokens & utilities
+│   │   ├── layout.tsx          # Root layout, metadata, JSON-LD, and ClientShell
+│   │   └── page.tsx            # Main portfolio landing page
+│   ├── components/
+│   │   ├── 3d/                 # Ambient3DBackground
+│   │   ├── blog/               # Markdown PostBody & TableOfContents
+│   │   ├── sections/           # Hero, About, Projects, Experience, Accenture, Certs, Achievements, Education, Activity, Contact
+│   │   ├── shared/             # Header, Footer, StackedCards, TiltGlassCard, InteractiveCursor, ClientShell
+│   │   └── ui/                 # Active Radix/shadcn UI primitives
+│   ├── data/
+│   │   ├── profile.ts          # Verified portfolio profile, projects, experience, certs & metrics
+│   │   └── index.ts            # Profile exports & blog post data
+│   ├── hooks/                  # use-toast hook
+│   └── lib/
+│       ├── security.ts         # Validation schemas, sanitizers, rate limiter & URL guards
+│       └── utils.ts            # Class merging & slugify helpers
+├── tests/
+│   ├── security.test.mts       # Unit tests for validation, XSS/JSON-LD escaping & rate limiting
+│   └── regression-live.mjs     # Live security header & Chrome CDP functional QA runner
+├── next.config.ts              # Security headers, image remotePatterns & Next config
+└── package.json
+```
+
+---
+
+## Deployment (Vercel)
+
+1. Connect the GitHub repository to **Vercel**.
+2. Add `RESEND_API_KEY` and `CONTACT_EMAIL` (and optionally `CONTACT_FROM_EMAIL` / `GOOGLE_GENAI_API_KEY`) under **Project Settings → Environment Variables**.
+3. Push to `master` to trigger an automatic production build and deployment.
+
+> **Resend Tip:** When using Resend's default `onboarding@resend.dev` sender, `CONTACT_EMAIL` must match your Resend account's verified email address. To deliver to any inbox using `@harshkr0011.in`, verify the domain in **Resend → Domains** and set `CONTACT_FROM_EMAIL`.
+
+---
+
+## Contact
+
+- **Website:** [https://harshkr0011.in](https://harshkr0011.in)
+- **Email:** harshkr0011@gmail.com
+- **LinkedIn:** [harsh-kumar-1b359b21a](https://www.linkedin.com/in/harsh-kumar-1b359b21a/)
+- **GitHub:** [harshkr0011](https://github.com/harshkr0011)
+- **Discord:** `harshkr0011`

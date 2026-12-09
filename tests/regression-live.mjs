@@ -183,11 +183,11 @@ async function main() {
 
       // Open project modal & close via close button
       Array.from(document.querySelectorAll('#projects button')).find(b => b.textContent?.includes('Architecture & Details'))?.click();
-      await wait(350);
+      await wait(450);
       const modalTitle = document.querySelector('[role="dialog"] h2')?.textContent;
       const closeBtn = Array.from(document.querySelectorAll('[role="dialog"] button')).find(b => b.textContent?.includes('Close') || b.querySelector('svg.lucide-x'));
       closeBtn?.click();
-      await wait(350);
+      await wait(550);
       const modalClosed = !document.querySelector('[role="dialog"]');
 
       // Certifications filter & drawer
