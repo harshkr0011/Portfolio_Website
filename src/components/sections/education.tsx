@@ -1,11 +1,18 @@
 'use client';
 
+import { useMemo } from 'react';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { Calendar, GraduationCap, MapPin, ExternalLink } from 'lucide-react';
 import { educationList } from '@/data/profile';
+import StackedCards from '@/components/shared/stacked-cards';
 
 const Education = () => {
+  const eduItems = useMemo(
+    () => educationList.map((edu) => ({ id: edu.id, data: edu })),
+    []
+  );
+
   return (
     <section id="education" className="py-20 md:py-28 editorial-section-divider">
       <div className="container mx-auto px-4 md:px-6 space-y-12">
@@ -24,17 +31,14 @@ const Education = () => {
           </h2>
         </motion.div>
 
-        <div className="grid lg:grid-cols-3 gap-6">
-          {educationList.map((edu, idx) => (
-            <motion.article
-              key={edu.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.45, delay: idx * 0.08 }}
-              className="group rounded-2xl border border-white/[0.08] bg-[#0D0F16] overflow-hidden flex flex-col hover:border-violet-400/40 transition-colors"
-            >
-              <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#0A0C12] border-b border-white/[0.07]">
+        <StackedCards
+          items={eduItems}
+          variant="cascade"
+          columns={3}
+          tier="2"
+          renderCard={(edu) => (
+            <div className="flex flex-col h-full">
+              <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#090B12] border-b border-white/[0.08]">
                 <Image
                   src={edu.image}
                   alt={edu.shortInstitution}
@@ -42,9 +46,9 @@ const Education = () => {
                   sizes="(max-width: 768px) 100vw, 400px"
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0D0F16] via-[#0D0F16]/30 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0A0C14] via-[#0A0C14]/30 to-transparent" />
                 <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between gap-2">
-                  <span className="font-code text-[11px] px-2.5 py-1 rounded-md bg-black/70 backdrop-blur-sm border border-white/15 text-slate-200">
+                  <span className="font-code text-[11px] px-2.5 py-1 rounded-lg glass-floating text-slate-100">
                     {edu.grade}
                   </span>
                   {edu.link && (
@@ -52,7 +56,7 @@ const Education = () => {
                       href={edu.link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="p-1.5 rounded-md bg-black/70 backdrop-blur-sm border border-white/15 text-slate-200 hover:text-violet-300"
+                      className="p-1.5 rounded-lg glass-floating text-slate-200 hover:text-violet-300"
                       aria-label={`Visit ${edu.shortInstitution}`}
                     >
                       <ExternalLink className="w-3.5 h-3.5" />
@@ -78,7 +82,7 @@ const Education = () => {
                   <span>{edu.degree}</span>
                 </h3>
 
-                <p className="text-sm font-medium text-slate-300">{edu.shortInstitution}</p>
+                <p className="text-sm font-medium text-slate-200">{edu.shortInstitution}</p>
 
                 <p className="text-xs md:text-sm text-muted-foreground leading-relaxed flex-grow">
                   {edu.description}
@@ -88,16 +92,16 @@ const Education = () => {
                   {edu.skills.slice(0, 4).map((skill) => (
                     <span
                       key={skill}
-                      className="font-code text-[10px] px-2 py-0.5 rounded bg-white/[0.04] border border-white/[0.06] text-slate-300"
+                      className="font-code text-[10px] px-2 py-0.5 rounded bg-white/[0.05] border border-white/[0.07] text-slate-200"
                     >
                       {skill}
                     </span>
                   ))}
                 </div>
               </div>
-            </motion.article>
-          ))}
-        </div>
+            </div>
+          )}
+        />
       </div>
     </section>
   );

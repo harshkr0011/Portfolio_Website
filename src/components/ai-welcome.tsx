@@ -4,80 +4,41 @@ import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { getWelcomeMessage } from '@/app/actions';
 
+const DEFAULT_GREETING =
+  'Building resilient full-stack systems and AI-powered web products.';
+
 export function AIWelcome() {
-  const [message, setMessage] = useState('');
-  const [isLoading, setIsLoading] = useState(true);
+  const [message, setMessage] = useState(DEFAULT_GREETING);
 
   useEffect(() => {
+    let mounted = true;
     const fetchMessage = async () => {
       try {
         const referrer = document.referrer;
         const result = await getWelcomeMessage(referrer);
-        setMessage(result.message);
-      } catch (error) {
-        console.error('Failed to get personalized message:', error);
-        setMessage('Welcome to my digital workshop.');
-      } finally {
-        setIsLoading(false);
+        if (mounted && result?.message) {
+          setMessage(result.message);
+        }
+      } catch {
+        // Keep default greeting seamlessly
       }
     };
 
     fetchMessage();
+    return () => {
+      mounted = false;
+    };
   }, []);
 
-  const words = message.split(' ');
-
-  const container = {
-    hidden: { opacity: 0 },
-    visible: (i = 1) => ({
-      opacity: 1,
-      transition: { staggerChildren: 0.1, delayChildren: 0.04 * i },
-    }),
-  };
-
-  const child = {
-    visible: {
-      opacity: 1,
-      x: 0,
-      transition: {
-        type: 'spring',
-        damping: 12,
-        stiffness: 100,
-      },
-    },
-    hidden: {
-      opacity: 0,
-      x: -20,
-      transition: {
-        type: 'spring',
-        damping: 12,
-        stiffness: 100,
-      },
-    },
-  };
-  
-  if (isLoading) {
-    return (
-      <div className="h-8 w-3/4 bg-muted/50 rounded-md animate-pulse" />
-    );
-  }
-
   return (
-    <motion.div
-      variants={container}
-      initial="hidden"
-      animate="visible"
-      className="flex flex-wrap"
+    <motion.p
+      key={message}
+      initial={{ opacity: 0.4, y: 4 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+      className="text-slate-200 leading-relaxed"
     >
-      {words.map((word, index) => (
-        <motion.span
-          variants={child}
-          key={index}
-          className="mr-[0.25em]"
-        >
-          {word}
-        </motion.span>
-      ))}
-    </motion.div>
+      {message}
+    </motion.p>
   );
 }

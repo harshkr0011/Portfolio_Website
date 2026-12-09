@@ -39,7 +39,7 @@ export default function BlogPage() {
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {sortedPosts.map((post) => (
               <Link key={post.slug} href={`/blog/${post.slug}`} className="group">
-                <Card className="h-full flex flex-col bg-[#0D0F16] border-white/[0.08] hover:border-violet-400/40 transition-all">
+                <Card className="h-full flex flex-col glass-tier-2 hover:border-violet-400/45 transition-all hover:-translate-y-1">
                   <CardHeader>
                     <CardDescription className="mb-2">
                       <Badge variant="outline" className="font-code text-[11px] border-white/15">

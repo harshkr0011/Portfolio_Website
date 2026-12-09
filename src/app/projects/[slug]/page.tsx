@@ -112,7 +112,7 @@ export default async function ProjectPage({
               </section>
 
               <div className="grid md:grid-cols-2 gap-5">
-                <div className="rounded-2xl border border-white/10 bg-[#0D0F16] p-6 space-y-2">
+                <div className="rounded-2xl glass-tier-2 p-6 space-y-2">
                   <div className="flex items-center gap-2.5 text-sky-400">
                     <Target className="w-5 h-5" />
                     <h2 className="font-headline text-lg font-bold text-foreground">Problem</h2>
@@ -120,7 +120,7 @@ export default async function ProjectPage({
                   <p className="text-sm text-muted-foreground leading-relaxed">{details.problem}</p>
                 </div>
 
-                <div className="rounded-2xl border border-white/10 bg-[#0D0F16] p-6 space-y-2">
+                <div className="rounded-2xl glass-tier-2 p-6 space-y-2">
                   <div className="flex items-center gap-2.5 text-emerald-400">
                     <Lightbulb className="w-5 h-5" />
                     <h2 className="font-headline text-lg font-bold text-foreground">Solution</h2>
@@ -129,7 +129,7 @@ export default async function ProjectPage({
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-violet-500/25 bg-violet-500/[0.05] p-6 space-y-3">
+              <div className="rounded-2xl glass-accent p-6 space-y-3">
                 <div className="flex items-center gap-2.5 text-violet-300">
                   <Cpu className="w-5 h-5" />
                   <h2 className="font-headline text-lg font-bold text-foreground">
@@ -142,7 +142,7 @@ export default async function ProjectPage({
             </div>
 
             <aside className="lg:col-span-1">
-              <div className="sticky top-24 rounded-2xl border border-white/10 bg-[#0D0F16] p-6 space-y-6">
+              <div className="sticky top-24 rounded-2xl glass-tier-3 p-6 space-y-6">
                 <div>
                   <h2 className="font-headline text-lg font-bold mb-3">Key Features</h2>
                   <ul className="space-y-2.5">
